@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 const sansFont = Inter({
@@ -18,36 +18,46 @@ const monoFont = JetBrains_Mono({
   adjustFontFallback: false,
 });
 
+const serifFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: false,
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://0xRaiven.github.io"),
+  metadataBase: new URL("https://0xRaiven.github.io/Arcana"),
   title: {
-    default: "r41n",
-    template: "%s",
+    default: "Arcana",
+    template: "%s | Arcana",
   },
-  description: "Cybersecurity portfolio, offensive security research, red team notes, and technical knowledge base.",
+  description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
   keywords: [
+    "Arcana",
     "Cybersecurity",
     "Offensive Security",
     "Red Team",
     "Cloud Security",
     "Vulnerability Research",
-    "r41n",
     "0xraiven",
   ],
-  authors: [{ name: "r41n", url: "https://0xRaiven.github.io" }],
-  creator: "r41n",
+  authors: [{ name: "Arcana", url: "https://0xRaiven.github.io/Arcana" }],
+  creator: "Arcana",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://0xRaiven.github.io",
-    siteName: "r41n Knowledge Base",
-    title: "r41n",
-    description: "Cybersecurity portfolio, offensive security research, red team notes, and technical knowledge base.",
+    url: "https://0xRaiven.github.io/Arcana",
+    siteName: "Arcana | Security Codex",
+    title: "Arcana",
+    description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "r41n",
-    description: "Cybersecurity portfolio, offensive security research, red team notes, and technical knowledge base.",
+    title: "Arcana",
+    description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
   },
   icons: {
     icon: [
@@ -60,7 +70,6 @@ export const metadata: Metadata = {
 
 import Script from "next/script";
 import { Providers } from "@/providers";
-import { AsciiBootLoader } from "@/components/animation/AsciiBootLoader";
 
 export default function RootLayout({
   children,
@@ -68,9 +77,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sansFont.variable} ${monoFont.variable} dark`} suppressHydrationWarning>
+    <html lang="en" className={`${sansFont.variable} ${monoFont.variable} ${serifFont.variable} dark`} suppressHydrationWarning>
 
-      <body className="h-full overflow-hidden bg-bg text-text-primary antialiased font-sans">
+      <body className="min-h-screen overflow-x-hidden bg-bg text-text-primary antialiased font-sans terminal-scrollbar">
         <Script
           id="theme-boot-init"
           strategy="beforeInteractive"
@@ -88,24 +97,13 @@ export default function RootLayout({
                   doc.classList.add(resolved);
                   doc.setAttribute('data-theme', resolved);
                   doc.setAttribute('data-mode', stored);
-
-                  // Synchronous bootloader gating to eliminate Flash of Unbooted Content (FOUC)
-                  var pathname = window.location.pathname;
-                  var isKeystatic = pathname.startsWith('/keystat');
-                  var urlParams = new URLSearchParams(window.location.search);
-                  var forceBoot = urlParams.get('boot') === 'true' || urlParams.get('reboot') === 'true';
-                  var alreadyBooted = sessionStorage.getItem('r41n_booted');
-                  if ((forceBoot || !alreadyBooted) && !isKeystatic) {
-                    doc.classList.add('booting-active');
-                  }
                 } catch (e) {}
               })();
             `,
           }}
         />
         <Providers>
-          <AsciiBootLoader />
-          <div id="page-content-wrapper" className="h-full w-full">
+          <div id="page-content-wrapper" className="min-h-screen w-full flex flex-col">
             {children}
           </div>
         </Providers>

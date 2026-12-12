@@ -59,8 +59,6 @@ export function TableOfContents({ headings: initialHeadings }: TableOfContentsPr
   useEffect(() => {
     if (headings.length === 0) return;
 
-    const mainContainer = document.getElementById("main-content") || document.querySelector("main");
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -70,8 +68,8 @@ export function TableOfContents({ headings: initialHeadings }: TableOfContentsPr
         });
       },
       {
-        root: mainContainer || null,
-        rootMargin: "-20px 0% -60% 0%",
+        root: null,
+        rootMargin: "-80px 0% -60% 0%",
         threshold: 0,
       }
     );
@@ -91,20 +89,12 @@ export function TableOfContents({ headings: initialHeadings }: TableOfContentsPr
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     const target = document.getElementById(id);
-    const mainContainer = document.getElementById("main-content") || document.querySelector("main");
-    if (target && mainContainer) {
-      const targetRect = target.getBoundingClientRect();
-      const mainRect = mainContainer.getBoundingClientRect();
-      const offsetPosition = targetRect.top - mainRect.top + mainContainer.scrollTop - 24;
-
-      mainContainer.scrollTo({
-        top: Math.max(0, offsetPosition),
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({
+        top: Math.max(0, top),
         behavior: "smooth",
       });
-      setActiveId(id);
-      window.history.pushState(null, "", `#${id}`);
-    } else if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
       setActiveId(id);
       window.history.pushState(null, "", `#${id}`);
     }
@@ -112,8 +102,8 @@ export function TableOfContents({ headings: initialHeadings }: TableOfContentsPr
 
   return (
     <div className="space-y-2 text-xs font-mono select-none">
-      <div className="flex items-center gap-1.5 text-[11px] font-pixel uppercase tracking-wider text-text-secondary">
-        <AlignLeft className="w-3.5 h-3.5" />
+      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+        <AlignLeft className="w-3.5 h-3.5 text-accent" />
         <span>On this page</span>
       </div>
 
@@ -128,10 +118,10 @@ export function TableOfContents({ headings: initialHeadings }: TableOfContentsPr
               <a
                 href={`#${heading.id}`}
                 onClick={(e) => handleClick(e, heading.id)}
-                className={`block truncate transition-colors py-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
+                className={`block truncate transition-all duration-200 py-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
                   isActive
-                    ? "text-accent font-medium border-l-2 -ml-[9px] pl-[7px] border-accent"
-                    : "text-text-secondary hover:text-text-primary"
+                    ? "text-accent font-medium border-l-2 -ml-[9px] pl-[7px] border-accent translate-x-0.5"
+                    : "text-text-secondary hover:text-text-primary hover:translate-x-0.5"
                 }`}
               >
                 {heading.text}

@@ -58,7 +58,7 @@ export function PageAside({ headings: initialHeadings, relatedItems }: PageAside
   return (
     <aside
       aria-label="Table of contents and related documents"
-      className="hidden xl:block w-60 shrink-0 border-l border-border bg-bg h-full overflow-y-auto px-4 py-6 space-y-6 select-none terminal-scrollbar"
+      className="hidden lg:block w-60 shrink-0 sticky top-24 self-start max-h-[calc(100vh-8rem)] overflow-y-auto pl-6 border-l border-border/70 space-y-6 select-none terminal-scrollbar"
     >
       <TableOfContents headings={headings} />
       <RelatedContent items={relatedItems} />

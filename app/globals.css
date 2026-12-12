@@ -190,6 +190,7 @@ html.light,
 
   --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -225,9 +226,9 @@ html {
 
 html,
 body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
@@ -437,321 +438,170 @@ pre {
   animation: searchItemReveal 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Nothing OS Glyph Matrix Animations */
-@keyframes glyphFlash {
-  0% {
-    opacity: 1;
-  }
+/* --------------------------------------------------------------------------
+ * ARCANA — CLASSICAL ARCHIVAL FRAMING & EDITORIAL PROSE (Uses Existing Tokens)
+ * -------------------------------------------------------------------------- */
 
-  20% {
-    opacity: 0.2;
-  }
-
-  40% {
-    opacity: 1;
-  }
-
-  60% {
-    opacity: 0.3;
-  }
-
-  100% {
-    opacity: 1;
-  }
+.arcana-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
 }
 
-.animate-glyph-flash {
-  animation: glyphFlash 0.35s ease-out both;
+.arcana-frame::before,
+.arcana-frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: var(--accent);
+  opacity: 0.55;
 }
 
-@keyframes glyphSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(500%);
-  }
+.arcana-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+  border-top-left-radius: var(--radius);
 }
 
-.animate-glyph-sweep {
-  animation: glyphSweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.arcana-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--accent);
+  border-right: 1.5px solid var(--accent);
+  border-bottom-right-radius: var(--radius);
 }
 
-/* Geist Pixel Font Utility */
-.font-pixel {
-  font-family: 'Geist Pixel', 'Silkscreen', monospace;
-  letter-spacing: 0.08em;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Malfunctioning Light Bulb Neon / Filament Effect for Non-Clickable Categories */
-.bulb-sign {
-  display: inline-flex;
+.arcana-divider {
+  display: flex;
   align-items: center;
-  user-select: none;
-  cursor: default;
-  color: var(--bulb-text);
-  text-shadow:
-    0 0 2px var(--bulb-glow-core),
-    0 0 6px var(--bulb-glow-mid),
-    0 0 14px var(--bulb-glow-far);
-  animation: bulbMasterFlicker 5.5s infinite ease-in-out;
+  gap: 0.75rem;
+  color: var(--text-secondary);
 }
 
-.bulb-char {
-  display: inline-block;
-  transition: opacity 0.05s ease-out, text-shadow 0.05s ease-out;
+.arcana-divider::before,
+.arcana-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
 }
 
-/* Specific erratic flickering filaments simulating loose socket / failing ballast */
-.bulb-flicker-faulty-1 {
-  animation: bulbTubeFlicker1 3.8s infinite ease-in-out;
+.arcana-prose {
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  color: var(--text-primary);
 }
 
-.bulb-flicker-faulty-2 {
-  animation: bulbTubeFlicker2 4.9s infinite ease-in-out;
+.arcana-atmosphere {
+  background-image: radial-gradient(ellipse 80% 45% at 50% 0%, var(--accent-subtle), transparent 70%);
 }
 
-/* Interactive hover: intense arc spark and full stabilization */
-.bulb-sign:hover {
-  animation: bulbHoverArc 0.25s infinite alternate ease-in-out;
-  text-shadow:
-    0 0 3px var(--bulb-glow-core),
-    0 0 10px var(--bulb-glow-mid),
-    0 0 22px var(--bulb-glow-far);
+.arcana-pillar {
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  background: var(--surface);
+  border-radius: var(--radius);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, background-color 220ms ease;
 }
 
-.bulb-sign:hover .bulb-char {
-  opacity: 1 !important;
-  animation: none !important;
+.arcana-pillar:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-focus);
+  background: var(--surface-2);
 }
 
-/* Keyframes simulating authentic incandescent / neon bulb electrical flutter */
-@keyframes bulbMasterFlicker {
+/* --------------------------------------------------------------------------
+ * ARCANA — MICRO-INTERACTIONS, TAB TRANSITIONS & ROUTE SWEEP
+ * -------------------------------------------------------------------------- */
 
-  0%,
+@keyframes tabPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
   100% {
-    opacity: 0.95;
-    text-shadow: 0 0 2px var(--bulb-glow-core), 0 0 6px var(--bulb-glow-mid), 0 0 14px var(--bulb-glow-far);
-  }
-
-  18% {
-    opacity: 0.95;
-  }
-
-  18.5% {
-    opacity: 0.25;
-    text-shadow: none;
-  }
-
-  19% {
-    opacity: 0.85;
-    text-shadow: 0 0 2px var(--bulb-glow-core), 0 0 5px var(--bulb-glow-mid);
-  }
-
-  19.4% {
-    opacity: 0.15;
-    text-shadow: none;
-  }
-
-  20% {
     opacity: 1;
-    text-shadow: 0 0 3px var(--bulb-glow-core), 0 0 8px var(--bulb-glow-mid), 0 0 18px var(--bulb-glow-far);
+    transform: translateY(0);
   }
+}
 
-  54% {
-    opacity: 0.95;
+.animate-tab-panel {
+  animation: tabPanelEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardStaggerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
   }
-
-  54.4% {
-    opacity: 0.4;
-    text-shadow: 0 0 1px var(--bulb-glow-core);
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
+}
 
-  55% {
-    opacity: 0.95;
-  }
+.animate-card-in {
+  animation: cardStaggerIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 
-  79% {
-    opacity: 0.95;
-  }
-
-  79.3% {
-    opacity: 0.2;
-    text-shadow: none;
-  }
-
-  79.8% {
+@keyframes routeSweep {
+  0% {
+    transform: scaleX(0);
     opacity: 0.9;
   }
-
-  80.2% {
-    opacity: 0.25;
-    text-shadow: none;
+  70% {
+    transform: scaleX(1);
+    opacity: 0.9;
   }
-
-  80.8% {
-    opacity: 1;
-    text-shadow: 0 0 3px var(--bulb-glow-core), 0 0 7px var(--bulb-glow-mid);
-  }
-}
-
-@keyframes bulbTubeFlicker1 {
-
-  0%,
   100% {
-    opacity: 1;
-    text-shadow: 0 0 2px var(--bulb-glow-core), 0 0 6px var(--bulb-glow-mid);
-  }
-
-  8% {
-    opacity: 1;
-  }
-
-  8.4% {
-    opacity: 0.15;
-    text-shadow: none;
-  }
-
-  9% {
-    opacity: 0.8;
-  }
-
-  9.5% {
-    opacity: 0.1;
-    text-shadow: none;
-  }
-
-  10.2% {
-    opacity: 0.3;
-  }
-
-  11% {
-    opacity: 1;
-    text-shadow: 0 0 2px var(--bulb-glow-core), 0 0 6px var(--bulb-glow-mid);
-  }
-
-  42% {
-    opacity: 1;
-  }
-
-  42.5% {
-    opacity: 0.2;
-    text-shadow: none;
-  }
-
-  43.2% {
-    opacity: 1;
-  }
-
-  71% {
-    opacity: 1;
-  }
-
-  71.5% {
-    opacity: 0.18;
-    text-shadow: none;
-  }
-
-  72.1% {
-    opacity: 0.85;
-  }
-
-  72.6% {
-    opacity: 0.22;
-    text-shadow: none;
-  }
-
-  73.4% {
-    opacity: 1;
+    transform: scaleX(1);
+    opacity: 0;
   }
 }
 
-@keyframes bulbTubeFlicker2 {
-
-  0%,
-  100% {
-    opacity: 0.92;
-  }
-
-  27% {
-    opacity: 0.92;
-  }
-
-  27.4% {
-    opacity: 0.18;
-    text-shadow: none;
-  }
-
-  28.1% {
-    opacity: 0.75;
-  }
-
-  28.6% {
-    opacity: 0.12;
-    text-shadow: none;
-  }
-
-  29.4% {
-    opacity: 1;
-    text-shadow: 0 0 3px var(--bulb-glow-core), 0 0 7px var(--bulb-glow-mid);
-  }
-
-  63% {
-    opacity: 0.92;
-  }
-
-  63.5% {
-    opacity: 0.2;
-    text-shadow: none;
-  }
-
-  64.1% {
-    opacity: 0.92;
-  }
+.animate-route-sweep {
+  transform-origin: left center;
+  animation: routeSweep 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes bulbHoverArc {
-  0% {
-    opacity: 0.92;
-    text-shadow: 0 0 2px var(--bulb-glow-core), 0 0 6px var(--bulb-glow-mid);
-  }
-
-  100% {
-    opacity: 1;
-    text-shadow: 0 0 4px var(--bulb-glow-core), 0 0 12px var(--bulb-glow-mid), 0 0 24px var(--bulb-glow-far);
-  }
+.arcana-card-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease;
 }
 
-/* Smooth Bootloader to Page Cross-Dissolve Transition & Zero-FOUC Gating */
-#system-boot-loader {
-  display: none;
+.arcana-card-hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.85;
+  pointer-events: none;
 }
 
-html.booting-active #system-boot-loader,
-body.booting-active #system-boot-loader {
-  display: flex !important;
+.arcana-card-hover:hover {
+  transform: translateY(-2px);
 }
 
-html.booting-active #page-content-wrapper,
-body.booting-active #page-content-wrapper {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transform: scale(0.988) translateY(6px);
-  filter: blur(4px);
+.arcana-card-hover:hover::before {
+  transform: scaleX(1);
 }
 
-body.booting-complete #page-content-wrapper {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  transform: scale(1) translateY(0);
-  filter: blur(0px);
-  transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 750ms cubic-bezier(0.16, 1, 0.3, 1);
+.arcana-card-hover:active {
+  transform: translateY(0) scale(0.992);
 }

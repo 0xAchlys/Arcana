@@ -2,27 +2,14 @@
   {
     "id": "page-readme",
     "title": "Home",
-    "description": "Portfolio overview, background, technical focus areas, and featured projects.",
+    "description": "Arcana security codex overview and navigation guide.",
     "url": "/",
     "kind": "page",
     "category": "home",
     "tags": [
-      "profile",
+      "codex",
       "overview",
       "home"
-    ]
-  },
-  {
-    "id": "page-projects",
-    "title": "Projects",
-    "description": "Open-source security tools, detection systems, personal software, and GitHub repositories.",
-    "url": "/projects",
-    "kind": "page",
-    "category": "projects",
-    "tags": [
-      "projects",
-      "tools",
-      "repositories"
     ]
   },
   {
@@ -81,263 +68,181 @@
   },
   {
     "id": "page-about",
-    "title": "About",
-    "description": "Background, technical focus, homelab infrastructure, and engineering approach.",
+    "title": "About Arcana",
+    "description": "Purpose, Greek arcanum origin, knowledge taxonomy, and architecture of Arcana.",
     "url": "/about",
     "kind": "page",
-    "category": "profile",
+    "category": "about",
     "tags": [
-      "bio",
       "about",
-      "skills"
+      "codex",
+      "taxonomy",
+      "arcana"
     ]
   },
   {
-    "id": "page-resume",
-    "title": "Resume",
-    "description": "Resume, technical competencies, skills, and background.",
-    "url": "/resume",
-    "kind": "page",
-    "category": "profile",
+    "id": "note-active-directory-fundamentals",
+    "title": "Active Directory Basics",
+    "description": "Beginner introduction to Active Directory concepts: domains, forests, Organizational Units, Kerberos, and NTLM.",
+    "url": "/notes/active-directory-fundamentals",
+    "kind": "note",
+    "category": "active-directory",
     "tags": [
-      "resume",
-      "experience",
-      "skills"
+      "active-directory",
+      "windows",
+      "kerberos",
+      "beginner"
     ]
   },
   {
-    "id": "page-contact",
-    "title": "Contact",
-    "description": "Email, social profiles, and communication channels.",
-    "url": "/contact",
-    "kind": "page",
-    "category": "contact",
+    "id": "note-aws-iam-fundamentals",
+    "title": "AWS IAM Basics",
+    "description": "Beginner overview of AWS Identity and Access Management: Users, Groups, Roles, Policies, and temporary STS credentials.",
+    "url": "/notes/aws-iam-fundamentals",
+    "kind": "note",
+    "category": "cloud-security",
     "tags": [
-      "contact",
-      "socials",
-      "email",
-      "pgp",
-      "discord"
+      "cloud",
+      "aws",
+      "iam",
+      "beginner"
     ]
   },
   {
-    "id": "project-0xraiven",
-    "title": "0xraiven",
-    "description": "Security researcher & software engineer focused on Linux systems, threat detection, and practical security tooling.",
-    "url": "/projects/0xraiven",
-    "kind": "project",
-    "category": "profile-readme",
+    "id": "note-bloodhound-basics",
+    "title": "Introduction to BloodHound",
+    "description": "Beginner guide to using BloodHound and SharpHound to visualize Active Directory attack paths and privilege relationships.",
+    "url": "/notes/bloodhound-basics",
+    "kind": "note",
+    "category": "active-directory",
     "tags": [
-      "Python",
-      "Go",
-      "C / C++",
-      "Bash",
-      "TypeScript",
-      "Linux",
-      "Docker",
-      "github",
-      "github-config",
-      "readme-profile"
+      "active-directory",
+      "bloodhound",
+      "enumeration",
+      "beginner"
     ]
   },
   {
-    "id": "project-0xraiven-github-io",
-    "title": "0xraiven.github.io",
-    "description": "Public offensive security portfolio, red teaming repository, and technical knowledge base maintained by @0xraiven.",
-    "url": "/projects/0xraiven-github-io",
-    "kind": "project",
-    "category": "github-pages",
+    "id": "note-burp-suite-basics",
+    "title": "Burp Suite Proxy Basics",
+    "description": "Beginner guide to setting up Burp Suite's intercepting proxy, inspecting HTTP history, and replaying modified requests with Repeater.",
+    "url": "/notes/burp-suite-basics",
+    "kind": "note",
+    "category": "tools",
     "tags": [
-      "TypeScript",
-      "Roff",
-      "CSS",
-      "JavaScript"
+      "tools",
+      "burp-suite",
+      "web",
+      "beginner"
     ]
   },
   {
-    "id": "project-aenexz",
-    "title": "Aenexz",
-    "description": "assignment reports",
-    "url": "/projects/aenexz",
-    "kind": "project",
-    "category": "assignment-repo",
-    "tags": []
-  },
-  {
-    "id": "project-dotfiles",
-    "title": "Dotfiles",
-    "description": "my custom hyprland dotfiles config (this is still under development so expect breaking changes)",
-    "url": "/projects/dotfiles",
-    "kind": "project",
-    "category": "red-team-tooling",
+    "id": "note-dns-fundamentals",
+    "title": "DNS Fundamentals",
+    "description": "Beginner guide to DNS record types (A, AAAA, CNAME, MX, TXT) and basic command-line queries with dig and nslookup.",
+    "url": "/notes/dns-fundamentals",
+    "kind": "note",
+    "category": "networking",
     "tags": [
-      "QML",
-      "Shell",
-      "Lua",
-      "CSS"
+      "networking",
+      "dns",
+      "enumeration",
+      "beginner"
     ]
   },
   {
-    "id": "project-gameoptimizer",
-    "title": "Game Optimizer",
-    "description": "A simple program built using windows batch script to optimize the games on low end devices",
-    "url": "/projects/gameoptimizer",
-    "kind": "project",
-    "category": "basic-utility",
+    "id": "note-http-requests-and-responses",
+    "title": "HTTP Requests & Responses",
+    "description": "Beginner guide to how HTTP works: request methods, status codes, headers, and cookies used in web security testing.",
+    "url": "/notes/http-requests-and-responses",
+    "kind": "note",
+    "category": "web-security",
     "tags": [
-      "Batchfile",
-      "batch-script",
-      "gaming",
-      "low-end-pc",
-      "performance-optimization",
-      "windows"
+      "web",
+      "http",
+      "beginner"
     ]
   },
   {
-    "id": "project-nightquill-backend",
-    "title": "Nightquill Backend",
-    "description": "Backend mongodb-atlas supported service for the nightquill-frontend ",
-    "url": "/projects/nightquill-backend",
-    "kind": "project",
-    "category": "backend-services",
+    "id": "note-nmap-scanning-basics",
+    "title": "Nmap Scanning Fundamentals",
+    "description": "Beginner cheatsheet for Nmap host discovery, port scanning, service version detection, and default NSE scripts.",
+    "url": "/notes/nmap-scanning-basics",
+    "kind": "note",
+    "category": "tools",
     "tags": [
-      "JavaScript",
-      "mern",
-      "mongodb",
-      "mongodb-atlas-database",
-      "nodejs-server"
+      "tools",
+      "nmap",
+      "enumeration",
+      "beginner"
     ]
   },
   {
-    "id": "project-nightquill-frontend",
-    "title": "Nightquill Frontend",
-    "description": "frontend repository for the \"nightquill\" => a dedicated blogging platform",
-    "url": "/projects/nightquill-frontend",
-    "kind": "project",
-    "category": "clientside-interface",
+    "id": "note-s3-bucket-misconfigurations",
+    "title": "S3 Bucket Misconfigurations",
+    "description": "Beginner guide to how Amazon S3 permissions work and common public-access or overly permissive bucket policy mistakes.",
+    "url": "/notes/s3-bucket-misconfigurations",
+    "kind": "note",
+    "category": "cloud-security",
     "tags": [
-      "TypeScript",
-      "HTML",
-      "CSS",
-      "css3",
-      "framer-motion",
-      "reactjs",
-      "typescipt",
-      "vercel-deployment"
+      "cloud",
+      "aws",
+      "s3",
+      "beginner"
     ]
   },
   {
-    "id": "project-owt-bandit",
-    "title": "OWT Bandit",
-    "description": "bandit linux fundamentals lab practises",
-    "url": "/projects/owt-bandit",
-    "kind": "project",
-    "category": "lab-environment",
-    "tags": [
-      "bandit",
-      "linux",
-      "terminal"
-    ]
-  },
-  {
-    "id": "project-persisthunt",
-    "title": "Persist Hunt",
-    "description": "Linux persistence detection framework. Standardizes host anomaly telemetry across cron schedules, systemd service units, and shell environment initialization vectors",
-    "url": "/projects/persisthunt",
-    "kind": "project",
+    "id": "note-sigma-rules-basics",
+    "title": "Writing Your First Sigma Rule",
+    "description": "Beginner introduction to Sigma: vendor-neutral YAML detection rules for SIEM and log analysis.",
+    "url": "/notes/sigma-rules-basics",
+    "kind": "note",
     "category": "detection-engineering",
     "tags": [
-      "Python",
-      "linux",
-      "persistent-storage",
-      "python3",
-      "security-audit",
-      "security-tools",
-      "shell",
-      "vulernability-scanner"
+      "detection",
+      "sigma",
+      "siem",
+      "beginner"
     ]
   },
   {
-    "id": "project-phishguard",
-    "title": "Phish Guard",
-    "description": "Privacy-first ML-powered phishing detection engine with Chrome extension, URL canonicalization, explainable risk scoring, and threat intelligence.",
-    "url": "/projects/phishguard",
-    "kind": "project",
-    "category": "browser-security",
+    "id": "note-sql-injection-fundamentals",
+    "title": "SQL Injection Fundamentals",
+    "description": "Beginner introduction to SQL Injection: why string concatenation breaks queries, basic detection payloads, and parameterized fixes.",
+    "url": "/notes/sql-injection-fundamentals",
+    "kind": "note",
+    "category": "web-security",
     "tags": [
-      "Python",
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "chrome-extensions",
-      "cybersecurity",
-      "cybersecurity-tools",
-      "flask",
-      "machine-learning",
-      "phishing-detector",
-      "phishing-protection",
-      "python",
-      "security",
-      "shap",
-      "threat-detection",
-      "xai"
+      "web",
+      "sqli",
+      "beginner"
     ]
   },
   {
-    "id": "project-studysphere",
-    "title": "Studysphere",
-    "description": "A community platfrom built on ICP network which is built for students by students",
-    "url": "/projects/studysphere",
-    "kind": "project",
-    "category": "blockchain-technology",
+    "id": "note-tcp-ip-and-ports-basics",
+    "title": "TCP/IP, Ports & Protocols",
+    "description": "Beginner networking reference covering IP addresses, TCP vs UDP, the 3-way handshake, and common service ports.",
+    "url": "/notes/tcp-ip-and-ports-basics",
+    "kind": "note",
+    "category": "networking",
     "tags": [
-      "TypeScript",
-      "Motoko",
-      "CSS",
-      "JavaScript",
-      "HTML",
-      "blockchain-technology",
-      "icp",
-      "internet-computer",
-      "motoko-lang",
-      "on-chain"
+      "networking",
+      "tcp",
+      "ports",
+      "beginner"
     ]
   },
   {
-    "id": "project-veil",
-    "title": "Veil",
-    "description": "Multi-purpose communication platform enabling real-time chat, audio & video calls, live streaming, screen mirroring, and location sharing.",
-    "url": "/projects/veil",
-    "kind": "project",
-    "category": "communication-platform",
+    "id": "note-xss-fundamentals",
+    "title": "Cross-Site Scripting (XSS) Basics",
+    "description": "Beginner overview of Cross-Site Scripting (XSS): reflected, stored, and DOM variants, plus context-aware output encoding.",
+    "url": "/notes/xss-fundamentals",
+    "kind": "note",
+    "category": "web-security",
     "tags": [
-      "React Native",
-      "TypeScript",
-      "Android",
-      "Supabase",
-      "SQL",
-      "LocalStorage",
-      "WebRTC"
-    ]
-  },
-  {
-    "id": "project-weatherapp",
-    "title": "Weather App",
-    "description": "A simple weather app built using html,css,js",
-    "url": "/projects/weatherapp",
-    "kind": "project",
-    "category": "basic-utility",
-    "tags": [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "css",
-      "html",
-      "js",
-      "open-street-map",
-      "openweathermap-api",
-      "weather-app",
-      "wttrin"
+      "web",
+      "xss",
+      "beginner"
     ]
   },
   {

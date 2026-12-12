@@ -1,0 +1,47 @@
+---
+title: Writing Your First Sigma Rule
+description: >-
+  Beginner introduction to Sigma: vendor-neutral YAML detection rules for SIEM
+  and log analysis.
+kind: note
+category: detection-engineering
+tags:
+  - detection
+  - sigma
+  - siem
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - cron-persistence
+---
+{% note
+   text="Sigma is an open, vendor-neutral YAML format for describing log-based security detections that can be converted into Splunk, Elastic, or Sentinel queries." /%}
+
+### Rule Anatomy
+
+Every Sigma rule has four core parts:
+- **Metadata**: `title`, `id`, `status`, `level`, `logsource`.
+- **logsource**: Tells the converter which log stream to target (e.g., `category: process_creation`, `product: linux`).
+- **selection**: Field/value patterns to match.
+- **condition**: Boolean logic combining selections (and optional `filter` exclusions).
+
+### Minimal Example
+
+```yaml
+title: Suspicious Curl Pipe to Shell
+status: experimental
+level: medium
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains|all:
+      - 'curl '
+      - '| sh'
+  condition: selection
+```
+
+{% tip
+   text="Reduce False Positives\n\nStart broad in a lab, observe legitimate admin tooling in your environment, and add explicit 'filter' blocks before raising alert severity." /%}

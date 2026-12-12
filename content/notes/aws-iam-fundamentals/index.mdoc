@@ -1,0 +1,35 @@
+---
+title: AWS IAM Basics
+description: >-
+  Beginner overview of AWS Identity and Access Management: Users, Groups, Roles,
+  Policies, and temporary STS credentials.
+kind: note
+category: cloud-security
+tags:
+  - cloud
+  - aws
+  - iam
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - s3-bucket-misconfigurations
+---
+{% note
+   text="AWS Identity and Access Management (IAM) controls who (authentication) can perform what actions on which AWS resources (authorization)." /%}
+
+### Core IAM Entities
+
+- **User**: Long-term identity with a password or static access keys (`AKIA...`).
+- **Group**: Collection of IAM users sharing common permission policies.
+- **Role**: Temporary identity assumed by users, EC2 instances, or Lambda functions, issuing short-lived STS tokens (`ASIA...`).
+- **Policy**: JSON document defining `Effect` (`Allow` / `Deny`), `Action`, `Resource`, and optional `Condition`.
+
+### Checking Your Current Identity
+
+{% terminal
+   title="verify active AWS credentials"
+   commands=[{cmd: "aws sts get-caller-identity", output: "{\n  \"UserId\": \"AIDA...\",\n  \"Account\": \"123456789012\",\n  \"Arn\": \"arn:aws:iam::123456789012:user/dev\"\n}"}] /%}
+
+{% tip
+   text="Explicit Deny Wins\n\nIn AWS IAM evaluation, an explicit Deny in any applicable policy always overrides an Allow." /%}

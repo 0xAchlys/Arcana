@@ -1,0 +1,41 @@
+---
+title: TCP/IP, Ports & Protocols
+description: >-
+  Beginner networking reference covering IP addresses, TCP vs UDP, the 3-way
+  handshake, and common service ports.
+kind: note
+category: networking
+tags:
+  - networking
+  - tcp
+  - ports
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - nmap-scanning-basics
+  - dns-fundamentals
+---
+{% note
+   text="IP addresses identify a host on a network; ports (0-65535) identify which service on that host should receive the traffic." /%}
+
+### TCP vs UDP
+
+- **TCP (Transmission Control Protocol)**: Connection-oriented and reliable. Uses a **3-way handshake** (`SYN` → `SYN-ACK` → `ACK`) before sending data.
+- **UDP (User Datagram Protocol)**: Connectionless and fast, with no handshake or delivery guarantee (used by DNS, DHCP, SNMP).
+
+### Essential Ports to Know
+
+- `21` - FTP
+- `22` - SSH
+- `53` - DNS (TCP/UDP)
+- `80` / `443` - HTTP / HTTPS
+- `88` - Kerberos (Active Directory)
+- `445` - SMB (Windows file sharing)
+- `3389` - RDP
+
+### Checking Local Listening Ports
+
+{% terminal
+   title="inspect local sockets on Linux"
+   commands=[{cmd: "ss -tulnp", output: "Netid State  Local Address:Port\ntcp   LISTEN 0.0.0.0:22\ntcp   LISTEN 127.0.0.1:5432"}] /%}

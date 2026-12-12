@@ -1,0 +1,41 @@
+---
+title: Cross-Site Scripting (XSS) Basics
+description: >-
+  Beginner overview of Cross-Site Scripting (XSS): reflected, stored, and DOM
+  variants, plus context-aware output encoding.
+kind: note
+category: web-security
+tags:
+  - web
+  - xss
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - http-requests-and-responses
+  - sql-injection-fundamentals
+---
+{% note
+   text="Cross-Site Scripting (XSS) happens when an application renders untrusted input inside a web page without proper encoding, allowing JavaScript to execute in a victim's browser." /%}
+
+### The Three Main Types
+
+- **Reflected XSS**: The payload is sent in a request (e.g., query parameter) and immediately reflected in the response.
+- **Stored XSS**: The payload is saved in a database (e.g., a comment or profile field) and executes for anyone viewing that page.
+- **DOM-Based XSS**: Client-side JavaScript reads attacker-controlled data (such as `location.search`) and writes it unsafely to the DOM (e.g., `innerHTML`).
+
+### Quick Verification
+
+Test with harmless probes first, and never jump straight to noisy alerts if you only need to check reflection context:
+
+```html
+<script>console.log('xss-test')</script>
+<img src=x onerror=console.log(1)>
+```
+
+{% tip
+   text="Check the Context\n\nHTML body, HTML attributes, JavaScript strings, and URLs each require different escaping rules. Always inspect where your input lands in the page source." /%}
+
+### Mitigation
+
+Apply context-aware **output encoding** (most modern frameworks like React escape text nodes by default) and enforce a strong **Content-Security-Policy (CSP)**.

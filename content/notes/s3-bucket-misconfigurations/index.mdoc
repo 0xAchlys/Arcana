@@ -1,0 +1,34 @@
+---
+title: S3 Bucket Misconfigurations
+description: >-
+  Beginner guide to how Amazon S3 permissions work and common public-access or
+  overly permissive bucket policy mistakes.
+kind: note
+category: cloud-security
+tags:
+  - cloud
+  - aws
+  - s3
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - aws-iam-fundamentals
+---
+{% note
+   text="Amazon S3 stores objects inside globally named buckets. Misconfigured Bucket Policies or ACLs can expose sensitive backups, configs, or credentials." /%}
+
+### Common Misconfigurations
+
+- **Public Read (`s3:GetObject`)**: Anyone on the internet can download objects inside the bucket.
+- **Public List (`s3:ListBucket`)**: Unauthenticated users can enumerate all file keys in the bucket.
+- **Authenticated-Users Trap**: Granting access to `AllAuthenticatedUsers` allows *any* valid AWS account, not just your own organization.
+
+### Basic Inspection Commands
+
+{% terminal
+   title="check S3 bucket access"
+   commands=[{cmd: "aws s3 ls s3://example-bucket --no-sign-request"}, {cmd: "aws s3 cp s3://example-bucket/notes.txt . --no-sign-request"}] /%}
+
+{% tip
+   text="Defense\n\nEnable 'S3 Block Public Access' at both the AWS account level and individual bucket level unless public static hosting is explicitly required." /%}

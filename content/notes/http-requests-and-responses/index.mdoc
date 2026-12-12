@@ -1,0 +1,44 @@
+---
+title: HTTP Requests & Responses
+description: >-
+  Beginner guide to how HTTP works: request methods, status codes, headers, and
+  cookies used in web security testing.
+kind: note
+category: web-security
+tags:
+  - web
+  - http
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - burp-suite-basics
+  - xss-fundamentals
+---
+{% note
+   text="Every web application communicates over HTTP (or HTTPS). Understanding raw requests and responses is the foundation of web security testing." /%}
+
+### Request Structure
+
+An HTTP request contains a method, path, headers, and an optional body:
+
+{% terminal
+   title="sample HTTP GET request"
+   commands=[{cmd: "curl -i https://example.com/login", output: "GET /login HTTP/1.1\nHost: example.com\nUser-Agent: curl/8.0\nAccept: */*"}] /%}
+
+### Common HTTP Methods
+
+- **GET**: Retrieve data from the server (parameters appear in the URL query string).
+- **POST**: Submit data in the request body (forms, JSON APIs, logins).
+- **PUT / PATCH**: Update an existing resource.
+- **DELETE**: Remove a resource.
+
+### Status Code Families
+
+- **2xx (Success)**: `200 OK`, `201 Created`, `204 No Content`.
+- **3xx (Redirect)**: `301 Moved Permanently`, `302 Found` (watch the `Location` header).
+- **4xx (Client Error)**: `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`.
+- **5xx (Server Error)**: `500 Internal Server Error` (often signals unhandled input or injection).
+
+{% tip
+   text="Security Tip\n\nAlways inspect response headers like Set-Cookie, Location, Access-Control-Allow-Origin, and Content-Security-Policy, as they reveal how sessions and trust boundaries are enforced." /%}

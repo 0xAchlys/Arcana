@@ -1,0 +1,29 @@
+---
+title: Burp Suite Proxy Basics
+description: >-
+  Beginner guide to setting up Burp Suite's intercepting proxy, inspecting HTTP
+  history, and replaying modified requests with Repeater.
+kind: note
+category: tools
+tags:
+  - tools
+  - burp-suite
+  - web
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - http-requests-and-responses
+  - sql-injection-fundamentals
+---
+{% note
+   text="Burp Suite acts as a local Man-in-the-Middle proxy between your browser and a web application so you can inspect and modify HTTP/HTTPS traffic." /%}
+
+### Core Beginner Workflow
+
+1. **Proxy → Intercept**: Toggle interception on to pause and edit a single request before it reaches the server, or leave it off and browse normally while Burp logs everything in **HTTP history**.
+2. **Send to Repeater (`Ctrl+R`)**: Copy an interesting request into **Repeater** to tweak parameters, headers, or cookies and re-send as many times as needed.
+3. **Target → Scope**: Add your target domain to Scope so HTTP history stays focused and free of browser background noise.
+
+{% tip
+   text="HTTPS Interception\n\nTo inspect HTTPS traffic without browser warnings, visit http://burpsuite while proxied, download the CA Certificate, and import it into your browser's Authorities store." /%}

@@ -1,0 +1,37 @@
+---
+title: Nmap Scanning Fundamentals
+description: >-
+  Beginner cheatsheet for Nmap host discovery, port scanning, service version
+  detection, and default NSE scripts.
+kind: note
+category: tools
+tags:
+  - tools
+  - nmap
+  - enumeration
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - tcp-ip-and-ports-basics
+  - dns-fundamentals
+---
+{% note
+   text="Nmap (Network Mapper) is the standard tool for discovering live hosts, open TCP/UDP ports, and running service versions." /%}
+
+### Essential Flags
+
+- `-sC`: Run default safe NSE enumeration scripts.
+- `-sV`: Probe open ports to determine service/version info.
+- `-p-`: Scan all 65,535 TCP ports (by default Nmap only scans the top 1,000).
+- `-Pn`: Skip host discovery (treat target as online even if ICMP ping is blocked).
+- `-oA name`: Save output in all formats (`.nmap`, `.gnmap`, `.xml`).
+
+### Practical Two-Step Workflow
+
+{% terminal
+   title="fast port discovery then targeted enumeration"
+   commands=[{cmd: "nmap -p- --min-rate 2000 -Pn 10.10.10.10 -oN all_ports.nmap"}, {cmd: "nmap -sC -sV -p 22,80,443 10.10.10.10 -oN detailed.nmap"}] /%}
+
+{% tip
+   text="Port States\n\n'open' means a service is listening; 'closed' means the host responded with RST; 'filtered' means a firewall is dropping packets." /%}

@@ -1,0 +1,34 @@
+---
+title: Introduction to BloodHound
+description: >-
+  Beginner guide to using BloodHound and SharpHound to visualize Active
+  Directory attack paths and privilege relationships.
+kind: note
+category: active-directory
+tags:
+  - active-directory
+  - bloodhound
+  - enumeration
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - active-directory-fundamentals
+---
+{% note
+   text="BloodHound maps Active Directory permissions, group memberships, and active sessions into a graph so you can spot shortest paths to high-value targets." /%}
+
+### How It Works
+
+1. **Collect**: Run an ingestor (`SharpHound` on Windows or `bloodhound-python` from Linux) using standard domain-user read access.
+2. **Import**: Load the generated `.zip` / `.json` files into the BloodHound UI (backed by Neo4j).
+3. **Analyze**: Query built-in paths such as *Shortest Paths to Domain Admins* or *Find Kerberoastable Users*.
+
+### Common Collection Command
+
+{% terminal
+   title="collect AD graph data from Linux"
+   commands=[{cmd: "bloodhound-python -u user -p 'Password123' -d corp.local -dc dc01.corp.local -c All"}] /%}
+
+{% warning
+   text="Noisy Collection\n\nRunning '-c All' queries every workstation for logged-on sessions and local admins, which triggers SMB/RPC traffic across the domain. Use targeted flags like 'DCOnly' when stealth matters." /%}

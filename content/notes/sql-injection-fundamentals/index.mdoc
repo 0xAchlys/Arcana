@@ -1,0 +1,42 @@
+---
+title: SQL Injection Fundamentals
+description: >-
+  Beginner introduction to SQL Injection: why string concatenation breaks
+  queries, basic detection payloads, and parameterized fixes.
+kind: note
+category: web-security
+tags:
+  - web
+  - sqli
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - http-requests-and-responses
+  - burp-suite-basics
+---
+{% note
+   text="SQL Injection (SQLi) occurs when user-controlled input is concatenated directly into a database query instead of being bound as data." /%}
+
+### Why It Happens
+
+When an application builds a query like:
+
+```sql
+SELECT * FROM users WHERE username = 'USER_INPUT' AND password = 'PASSWORD';
+```
+
+If `USER_INPUT` is `' OR 1=1-- -`, the query logic changes into an always-true condition and comments out the password check.
+
+### Basic Detection Signals
+
+- **Syntax Errors**: Sending a single quote (`'`) or double quote (`"`) triggers a database error or `500` response.
+- **Boolean Differences**: `' AND 1=1-- -` returns normal content while `' AND 1=2-- -` returns empty results.
+- **Time Delays**: Payloads like `SLEEP(5)` or `pg_sleep(5)` pause the server response when output is blind.
+
+{% warning
+   text="Test Responsibly\n\nAvoid destructive payloads (DROP, DELETE, or unguarded UPDATE) during testing. Confirm injection with read-only or benign boolean/time checks." /%}
+
+### Mitigation
+
+Use **parameterized queries (prepared statements)** so the database treats user input strictly as a literal value, never executable SQL.

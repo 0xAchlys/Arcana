@@ -1,0 +1,35 @@
+---
+title: Active Directory Basics
+description: >-
+  Beginner introduction to Active Directory concepts: domains, forests,
+  Organizational Units, Kerberos, and NTLM.
+kind: note
+category: active-directory
+tags:
+  - active-directory
+  - windows
+  - kerberos
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - bloodhound-basics
+  - tcp-ip-and-ports-basics
+---
+{% note
+   text="Active Directory (AD) is Microsoft's enterprise directory service for managing users, computers, groups, and authentication policies across a Windows network." /%}
+
+### Core Building Blocks
+
+- **Domain Controller (DC)**: The central server that stores the AD database (`NTDS.dit`) and authenticates users.
+- **Domain**: A logical boundary of users, computers, and Group Policy Objects (GPOs) sharing the same security policies.
+- **Forest**: A collection of one or more domains that share a common schema and trust relationships.
+- **Organizational Unit (OU)**: Folders inside a domain used to organize objects and apply GPOs.
+
+### Authentication Protocols
+
+- **Kerberos** (Port 88): Ticket-based authentication using a Key Distribution Center (KDC) on the Domain Controller.
+- **NTLM**: Older challenge-response protocol still used as a fallback or when accessing systems by IP address.
+
+{% tip
+   text="Think in Graphs\n\nIn Active Directory, security is rarely about a single misconfiguration; it is about relationships between users, groups, computers, and permissions." /%}

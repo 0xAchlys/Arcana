@@ -1,0 +1,37 @@
+---
+title: DNS Fundamentals
+description: >-
+  Beginner guide to DNS record types (A, AAAA, CNAME, MX, TXT) and basic
+  command-line queries with dig and nslookup.
+kind: note
+category: networking
+tags:
+  - networking
+  - dns
+  - enumeration
+  - beginner
+date: 2026-12-12
+published: true
+relatedSlugs:
+  - tcp-ip-and-ports-basics
+  - nmap-scanning-basics
+---
+{% note
+   text="The Domain Name System (DNS) translates human-readable domain names into IP addresses and stores service metadata." /%}
+
+### Common DNS Record Types
+
+- **A / AAAA**: Maps a domain to an IPv4 (`A`) or IPv6 (`AAAA`) address.
+- **CNAME**: Alias pointing one domain name to another.
+- **MX**: Mail exchange servers handling email for the domain.
+- **TXT**: Arbitrary text records (commonly used for SPF/DKIM email security and domain verification).
+- **NS**: Authoritative nameservers for the domain.
+
+### Querying DNS Records
+
+{% terminal
+   title="basic DNS lookups"
+   commands=[{cmd: "dig example.com A +short"}, {cmd: "dig example.com TXT +short"}, {cmd: "dig @10.10.10.10 internal.local ANY"}] /%}
+
+{% tip
+   text="Recon Value\n\nTXT records, MX records, and internal DNS servers often reveal third-party SaaS providers, mail gateways, and internal hostnames." /%}

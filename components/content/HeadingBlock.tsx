@@ -61,9 +61,9 @@ export function HeadingBlock({
     <a
       href={`#${elementId}`}
       aria-label={`Link to section: ${contentText}`}
-      className="opacity-0 group-hover:opacity-100 transition-opacity text-accent hover:underline text-xs ml-2 select-none"
+      className="opacity-0 group-hover:opacity-100 transition-opacity text-accent hover:underline font-mono text-xs ml-2 select-none"
     >
-      #
+      §
     </a>
   );
 
@@ -72,7 +72,7 @@ export function HeadingBlock({
       return (
         <h1
           id={elementId}
-          className={`text-xl font-bold tracking-tight text-text-primary pt-8 pb-2 border-b border-border flex items-baseline justify-between group scroll-mt-20 ${className}`}
+          className={`font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary pt-8 pb-2 border-b border-border flex items-baseline justify-between group scroll-mt-20 ${className}`}
         >
           <span>{children || text}</span>
           {anchorLink}
@@ -82,7 +82,7 @@ export function HeadingBlock({
       return (
         <h2
           id={elementId}
-          className={`text-base font-semibold tracking-tight text-text-primary pt-6 pb-2 border-b border-border/60 flex items-baseline justify-between group scroll-mt-20 ${className}`}
+          className={`font-serif text-xl sm:text-2xl font-semibold tracking-tight text-text-primary pt-6 pb-2 border-b border-border/60 flex items-baseline justify-between group scroll-mt-20 ${className}`}
         >
           <span>{children || text}</span>
           {anchorLink}
@@ -93,7 +93,7 @@ export function HeadingBlock({
       return (
         <h3
           id={elementId}
-          className={`text-sm font-semibold tracking-tight text-text-primary pt-5 pb-1 flex items-baseline justify-between group scroll-mt-20 ${className}`}
+          className={`font-sans text-base font-semibold tracking-tight text-text-primary pt-5 pb-1 flex items-baseline justify-between group scroll-mt-20 ${className}`}
         >
           <span>{children || text}</span>
           {anchorLink}

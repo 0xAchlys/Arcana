@@ -75,10 +75,10 @@ export default async function WriteupDetailPage({ params }: WriteupPageProps) {
       }));
 
     return (
-      <KnowledgeBaseLayout relatedItems={relatedItems}>
-        <article className="space-y-6 font-mono">
+      <KnowledgeBaseLayout relatedItems={relatedItems} showProgress showAside>
+        <article className="space-y-8 arcana-prose">
           {/* Navigation & Breadcrumb */}
-          <div className="flex flex-wrap items-center justify-between gap-y-2.5 gap-x-3 text-xs text-text-secondary border-b border-border pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-y-2.5 gap-x-3 text-xs font-mono text-text-secondary">
             <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
               <Link href="/writeups" className="hover:text-accent flex items-center gap-1 shrink-0">
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -93,17 +93,21 @@ export default async function WriteupDetailPage({ params }: WriteupPageProps) {
             </span>
           </div>
 
-          {/* Article Header */}
-          <header className="p-4 rounded border border-border bg-surface space-y-3">
-            <h1 className="text-xl font-bold tracking-tight text-text-primary">
+          {/* Article Header — Editorial Masthead */}
+          <header className="space-y-4 pb-6 border-b border-border">
+            <div className="text-accent font-mono text-[11px] uppercase tracking-[0.2em]">
+              <span>§ Writeup</span>
+            </div>
+
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight">
               {article.meta.title}
             </h1>
 
-            <p className="text-sm text-text-secondary leading-relaxed font-sans">
+            <p className="font-serif italic text-base sm:text-lg text-text-secondary leading-relaxed">
               {article.meta.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-text-secondary pt-2 border-t border-border/60">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-text-secondary pt-2">
               {article.meta.date && (
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-text-secondary" />

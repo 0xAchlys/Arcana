@@ -13,7 +13,7 @@ export function CalloutBlock({ text, children, className = '' }: CalloutBlockPro
 
   return (
     <div
-      className={`my-4 p-3.5 rounded border border-border bg-surface-2/70 text-text-secondary text-xs font-mono leading-relaxed whitespace-pre-wrap ${className}`}
+      className={`my-4 p-4 rounded-r border border-border border-l-2 border-l-accent bg-surface-2/60 text-text-secondary text-sm font-sans leading-relaxed whitespace-pre-wrap ${className}`}
     >
       {content}
     </div>

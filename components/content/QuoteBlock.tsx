@@ -13,8 +13,8 @@ export function QuoteBlock({ text, source, children, className = '' }: QuoteBloc
   const content = typeof raw === 'string' ? renderInlineHtmlToReact(raw) : raw;
 
   return (
-    <figure className={`my-4 border-l-2 border-accent pl-4 py-2 bg-surface-2/40 rounded-r ${className}`}>
-      <blockquote className="text-text-primary italic text-xs font-mono leading-relaxed">
+    <figure className={`my-4 border-l-2 border-accent pl-4 py-2.5 bg-surface-2/40 rounded-r ${className}`}>
+      <blockquote className="text-text-primary italic text-base font-serif leading-relaxed">
         {content}
       </blockquote>
       {source && (

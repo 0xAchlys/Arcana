@@ -17,7 +17,7 @@ export function StayTuned({
   title,
   category = "in-development",
   description,
-  returnUrl = "/projects",
+  returnUrl = "/",
   returnLabel = "Explore Projects",
   pipelineStages = [
     { label: "Research & Outline", status: "PASSED" },
@@ -54,7 +54,7 @@ export function StayTuned({
         {/* Status Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 border-b border-border/80 pb-3.5">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <span className="font-pixel text-xs text-text-secondary tracking-widest whitespace-nowrap shrink-0">
+            <span className="font-mono text-xs text-text-secondary tracking-widest whitespace-nowrap shrink-0">
               ( 00 )
             </span>
             <div className="h-3 w-px bg-border shrink-0" />
@@ -69,13 +69,13 @@ export function StayTuned({
                 />
               ))}
             </div>
-            <span className="font-pixel text-[10px] sm:text-[11px] uppercase tracking-wider text-text-primary whitespace-nowrap truncate">
+            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-text-primary whitespace-nowrap truncate">
               STATUS // IN PROGRESS
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-            <span className="font-pixel text-[9px] uppercase tracking-wider text-text-secondary px-2 py-0.5 rounded bg-surface-2 border border-border whitespace-nowrap">
+            <span className="font-mono text-[9px] uppercase tracking-wider text-text-secondary px-2 py-0.5 rounded bg-surface-2 border border-border whitespace-nowrap">
               COMING SOON
             </span>
           </div>

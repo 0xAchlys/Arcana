@@ -90,13 +90,13 @@ export default function NotFound() {
                 </Link>
 
                 <Link
-                  href="/projects"
+                  href="/notes"
                   className="flex items-center gap-2.5 p-2.5 rounded border border-border bg-surface-2/60 hover:bg-surface-2 hover:border-accent/40 transition-colors group"
                 >
                   <FolderGit2 className="w-4 h-4 text-blue-400 group-hover:scale-105 transition-transform" />
                   <div>
-                    <div className="text-text-primary font-semibold">$ ls /projects</div>
-                    <div className="text-[11px] text-text-secondary font-sans">Browse projects and tools</div>
+                    <div className="text-text-primary font-semibold">$ ls /notes</div>
+                    <div className="text-[11px] text-text-secondary font-sans">Browse field notes</div>
                   </div>
                 </Link>
 

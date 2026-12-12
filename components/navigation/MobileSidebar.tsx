@@ -51,15 +51,6 @@ const MAIN_NAV_GROUPS: NavGroup[] = [
     items: [{ label: "README", href: "/", icon: BookOpen }],
   },
   {
-    title: "PROJECTS",
-    collapsible: true,
-    items: [
-      { label: "PhishGuard", href: "/projects/phishguard", icon: ShieldAlert },
-      { label: "persistHunt", href: "/projects/persisthunt", icon: Terminal },
-      { label: "View all projects", href: "/projects", icon: FolderGit2 },
-    ],
-  },
-  {
     title: "WRITEUPS",
     collapsible: true,
     items: [
@@ -108,13 +99,10 @@ const MAIN_NAV_GROUPS: NavGroup[] = [
 
 const MISC_ITEMS: NavItem[] = [
   { label: "About", href: "/about", icon: User },
-  { label: "Resume", href: "/resume", icon: FileDown },
-  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
 function getActiveGroupForPath(path: string | null | undefined): string | null {
   if (!path) return null;
-  if (path.startsWith("/projects")) return "PROJECTS";
   if (path.startsWith("/writeups")) return "WRITEUPS";
   if (path.startsWith("/notes")) return "NOTES";
   if (path.startsWith("/research")) return "RESEARCH";
@@ -127,24 +115,12 @@ export interface MobileSidebarProps {
   onOpenSearch: () => void;
 }
 
-function MalfunctioningBulbText({ text, className }: { text: string; className?: string }) {
+function ArcanaSectionLabel({ text, className }: { text: string; className?: string }) {
   return (
-    <span className={`bulb-sign ${className || ""}`}>
-      {text.split("").map((char, index) => {
-        if (char === " ") {
-          return <span key={index} className="inline-block w-2">&nbsp;</span>;
-        }
-        // Asynchronous loose-contact filaments simulating malfunctioning bulbs
-        const isFaulty1 = index === 3 || index === 7;
-        const isFaulty2 = index === 1 || index === 8;
-        const faultyClass = isFaulty1 ? "bulb-flicker-faulty-1" : isFaulty2 ? "bulb-flicker-faulty-2" : "";
-
-        return (
-          <span key={index} className={`bulb-char ${faultyClass}`}>
-            {char}
-          </span>
-        );
-      })}
+    <span className={`inline-flex items-center gap-2 w-full ${className || ""}`}>
+      <span className="text-accent text-[10px] leading-none" aria-hidden="true">◆</span>
+      <span>{text}</span>
+      <span className="flex-1 h-px bg-border/80" aria-hidden="true" />
     </span>
   );
 }
@@ -155,7 +131,6 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
     const active = getActiveGroupForPath(pathname);
     return {
-      PROJECTS: active === "PROJECTS",
       WRITEUPS: active === "WRITEUPS",
       NOTES: active === "NOTES",
       RESEARCH: active === "RESEARCH",
@@ -173,7 +148,6 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
   useEffect(() => {
     const active = getActiveGroupForPath(pathname);
     setOpenGroups({
-      PROJECTS: active === "PROJECTS",
       WRITEUPS: active === "WRITEUPS",
       NOTES: active === "NOTES",
       RESEARCH: active === "RESEARCH",
@@ -287,9 +261,9 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
                 className="w-full h-full object-contain"
               />
             </div>
-            <span className="font-bold text-text-primary">r41n</span>
-            <span className="text-text-secondary text-xs">•</span>
-            <span className="text-xs text-text-secondary">Knowledge Base</span>
+            <span className="font-serif font-semibold text-base tracking-[0.18em] uppercase text-text-primary">Arcana</span>
+            <span className="text-text-secondary/60 text-xs">•</span>
+            <span className="font-mono text-[11px] text-text-secondary">Codex</span>
           </Link>
 
           <button
@@ -313,7 +287,7 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
                     type="button"
                     onClick={() => toggleGroup(group.title)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between px-2 py-1 text-[11px] font-pixel uppercase tracking-wider text-text-secondary hover:text-text-primary rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent group transition-colors"
+                    className="w-full flex items-center justify-between px-2 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary hover:text-text-primary rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent group transition-colors"
                   >
                     <span className="transition-colors group-hover:text-text-primary">{group.title}</span>
                     <ChevronDown
@@ -323,9 +297,9 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
                   </button>
                 ) : (
                   <div className="px-2 pt-1 pb-1.5 select-none cursor-default">
-                    <MalfunctioningBulbText
+                    <ArcanaSectionLabel
                       text={group.title}
-                      className="text-[13px] sm:text-[14px] font-pixel uppercase tracking-wider text-text-primary font-normal"
+                      className="text-[10px] font-mono uppercase tracking-[0.22em] text-text-secondary font-medium"
                     />
                   </div>
                 )}
@@ -476,8 +450,8 @@ export function MobileSidebar({ isOpen, onClose, onOpenSearch }: MobileSidebarPr
         <div className="p-3 border-t border-border/70 shrink-0 bg-surface/50 space-y-3">
           {/* Pinned MISC */}
           <div>
-            <div className="px-2 py-0.5 text-[11px] font-pixel uppercase tracking-wider text-text-secondary">
-              MISC
+            <div className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+              INDEX
             </div>
             <ul className="space-y-0.5 mt-1 font-mono">
               {MISC_ITEMS.map((item) => {

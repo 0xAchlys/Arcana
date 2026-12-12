@@ -1,6 +1,5 @@
 import fs from "fs/promises";
 import path from "path";
-import { getProjects } from "./projects";
 import { getArticles } from "./articles";
 
 export interface SearchItem {
@@ -17,20 +16,11 @@ const STATIC_PAGES: SearchItem[] = [
   {
     id: "page-readme",
     title: "Home",
-    description: "Portfolio overview, background, technical focus areas, and featured projects.",
+    description: "Arcana security codex overview and navigation guide.",
     url: "/",
     kind: "page",
     category: "home",
-    tags: ["profile", "overview", "home"],
-  },
-  {
-    id: "page-projects",
-    title: "Projects",
-    description: "Open-source security tools, detection systems, personal software, and GitHub repositories.",
-    url: "/projects",
-    kind: "page",
-    category: "projects",
-    tags: ["projects", "tools", "repositories"],
+    tags: ["codex", "overview", "home"],
   },
   {
     id: "page-writeups",
@@ -70,55 +60,19 @@ const STATIC_PAGES: SearchItem[] = [
   },
   {
     id: "page-about",
-    title: "About",
-    description: "Background, technical focus, homelab infrastructure, and engineering approach.",
+    title: "About Arcana",
+    description: "Purpose, Greek arcanum origin, knowledge taxonomy, and architecture of Arcana.",
     url: "/about",
     kind: "page",
-    category: "profile",
-    tags: ["bio", "about", "skills"],
-  },
-  {
-    id: "page-resume",
-    title: "Resume",
-    description: "Resume, technical competencies, skills, and background.",
-    url: "/resume",
-    kind: "page",
-    category: "profile",
-    tags: ["resume", "experience", "skills"],
-  },
-  {
-    id: "page-contact",
-    title: "Contact",
-    description: "Email, social profiles, and communication channels.",
-    url: "/contact",
-    kind: "page",
-    category: "contact",
-    tags: ["contact", "socials", "email", "pgp", "discord"],
+    category: "about",
+    tags: ["about", "codex", "taxonomy", "arcana"],
   },
 ];
 
 export async function generateSearchIndex(): Promise<SearchItem[]> {
   const items: SearchItem[] = [...STATIC_PAGES];
 
-  // 1. Projects
-  try {
-    const projects = await getProjects();
-    for (const project of projects) {
-      items.push({
-        id: `project-${project.slug}`,
-        title: project.title,
-        description: project.description || `Technical project: ${project.title}`,
-        url: `/projects/${project.slug}`,
-        kind: "project",
-        category: project.category,
-        tags: project.technologies,
-      });
-    }
-  } catch (error) {
-    console.warn("[search-index] Warning reading projects:", error);
-  }
-
-  // 2. Articles (writeups, notes, research)
+  // Articles (writeups, notes, research)
   try {
     const articles = await getArticles();
     for (const article of articles) {

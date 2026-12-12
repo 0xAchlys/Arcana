@@ -335,13 +335,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         </div>
       );
     }
-    if (item.id === "page-resume") {
-      return (
-        <div className="w-7 h-7 rounded-md bg-surface-2 border border-border text-text-secondary group-hover:text-accent group-hover:border-accent/40 flex items-center justify-center shrink-0 transition-colors">
-          <Award className="w-3.5 h-3.5" />
-        </div>
-      );
-    }
 
     // Default icon mappings by item kind
     switch (item.kind) {
@@ -384,7 +377,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const getCategoryBadgeClass = (category?: string) => {
     switch (category) {
       case "profile":
-      case "contact":
       case "operator":
       case "system":
         return "text-accent bg-accent/15 border-accent/35 font-bold";

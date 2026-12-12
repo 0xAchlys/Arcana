@@ -32,9 +32,9 @@ export interface TerminalBlockProps {
 
 const DEFAULT_PRESETS: TerminalPreset[] = [
   {
-    label: "r41n.conf",
-    cmd: "cat /etc/profile/r41n.conf",
-    output: `handle      :: r41n
+    label: "arcana.conf",
+    cmd: "cat /etc/codex/arcana.conf",
+    output: `codex       :: Arcana
 focus       :: Offensive Security
                Red Team Tooling
                Cloud Security
@@ -53,7 +53,7 @@ status      :: building
   {
     label: "neofetch",
     cmd: "neofetch",
-    output: `  /\\_/\\       r41n@0xraiven
+    output: `  /\\_/\\       arcana@0xraiven
  ( o.o )      ----------------
   > ^ <       OS: Arch Linux x86_64
 0xraiven::lab Host: Proxmox VE 8.2 (Homelab)
@@ -77,8 +77,8 @@ status      :: building
   {
     label: "whoami",
     cmd: "whoami",
-    output: `uid=1000(r41n) gid=1000(security) groups=1000(security),27(sudo),998(wheel),999(docker)
-identity   :: r41n (Neil)
+    output: `uid=1000(arcana) gid=1000(security) groups=1000(security),27(sudo),998(wheel),999(docker)
+identity   :: Arcana (0xraiven)
 profile    :: https://github.com/0xraiven
 pgp-id     :: 0x4A1F9B3C2D8E00FA
 role       :: Security Engineering & Research
@@ -100,14 +100,14 @@ status     :: active / defensive evasion & tooling`,
     whoami                - Display user identity, role & PGP key
 
   [SITE EXPLORATION]
-    ls [dir]              - List files & sections (e.g. 'ls', 'ls projects', 'ls notes')
-    cat <file>            - View file contents (e.g. 'cat README.md', 'cat r41n.conf')
-    cd <section>          - Navigate to section (e.g. 'cd projects', 'cd writeups', 'cd notes', 'cd contact')
-    goto <page>           - Alias for navigation (e.g. 'goto projects', 'goto home')
+    ls [dir]              - List files & sections (e.g. 'ls', 'ls writeups', 'ls notes')
+    cat <file>            - View file contents (e.g. 'cat README.md', 'cat arcana.conf')
+    cd <section>          - Navigate to section (e.g. 'cd writeups', 'cd notes')
+    goto <page>           - Alias for navigation (e.g. 'goto writeups', 'goto home')
 
   [PAGE CONTROLS]
     theme <mode>          - Control theme ('theme dark', 'theme light', 'theme toggle')
-    scroll <target>       - Scroll page ('scroll top', 'scroll bottom', 'scroll projects')
+    scroll <target>       - Scroll page ('scroll top', 'scroll bottom', 'scroll index')
     search / palette      - Open command palette search modal
     sidebar               - Toggle mobile navigation drawer
 
@@ -120,14 +120,13 @@ status     :: active / defensive evasion & tooling`,
   },
 ];
 
-const README_CONTENT = `# 0xraiven // r41n
+const README_CONTENT = `# Arcana // 0xraiven
 --------------------------------------------------
 Offensive Security • Red Team • Cloud Security
 Specialized in adversary simulation, Active Directory labs,
 cloud security architecture, and custom tooling development.
 
 [+] DIRECTORY STRUCTURE:
-    projects/   :: Offensive tools, security scripts & automation
     writeups/   :: CTF walkthroughs, vuln research & lab analyses
     notes/      :: Red team tradecraft, methodology & cheat sheets
     research/   :: Deep dive threat analysis & security architecture
@@ -140,12 +139,12 @@ cloud security architecture, and custom tooling development.
 
 const AUTOCOMPLETE_LIST = [
   "help",
-  "cat /etc/profile/r41n.conf",
+  "cat /etc/codex/arcana.conf",
   "cat /etc/profile",
   "cat /etc/security/tools.conf",
   "cat /etc/tools",
   "cat README.md",
-  "cat r41n.conf",
+  "cat arcana.conf",
   "cat tools.conf",
   "neofetch",
   "tools",
@@ -156,28 +155,19 @@ const AUTOCOMPLETE_LIST = [
   "theme toggle",
   "scroll top",
   "scroll bottom",
-  "scroll projects",
-  "scroll profile",
   "scroll index",
   "scroll philosophy",
-  "cd projects",
   "cd writeups",
   "cd notes",
   "cd research",
   "cd about",
-  "cd contact",
-  "cd resume",
   "cd ~",
-  "goto projects",
   "goto writeups",
   "goto notes",
   "goto research",
   "goto about",
-  "goto contact",
-  "goto resume",
   "goto home",
   "ls",
-  "ls projects",
   "ls writeups",
   "ls notes",
   "ls research",
@@ -353,7 +343,7 @@ function FormattedOutputLine({ line, isLight }: { line: string; isLight: boolean
 }
 
 export function TerminalBlock({
-  title = "r41n.conf — /etc/profile",
+  title = "arcana.conf — /etc/codex",
   commands,
   presets,
   interactive = false,
@@ -369,7 +359,7 @@ export function TerminalBlock({
   const activePresets = presets || DEFAULT_PRESETS;
   const initialCommandList = commands || [
     {
-      cmd: activePresets[0]?.cmd || "cat /etc/profile/r41n.conf",
+      cmd: activePresets[0]?.cmd || "cat /etc/codex/arcana.conf",
       output: activePresets[0]?.output || "",
     },
   ];
@@ -434,7 +424,7 @@ export function TerminalBlock({
         setActivePreset(activePresets[0]?.label || "");
         setSessionCommands([
           {
-            cmd: activePresets[0]?.cmd || "cat /etc/profile/r41n.conf",
+            cmd: activePresets[0]?.cmd || "cat /etc/codex/arcana.conf",
             output: activePresets[0]?.output || "",
           },
         ]);
@@ -469,9 +459,6 @@ export function TerminalBlock({
         if (!argStr || lowerArgStr === "~" || lowerArgStr === "/" || lowerArgStr === ".." || lowerArgStr === "home") {
           output = `[+] Navigating to / (Home)...`;
           router.push("/");
-        } else if (lowerArgStr === "projects" || lowerArgStr === "/projects") {
-          output = `[+] Navigating to /projects...`;
-          router.push("/projects");
         } else if (lowerArgStr === "writeups" || lowerArgStr === "/writeups") {
           output = `[+] Navigating to /writeups...`;
           router.push("/writeups");
@@ -484,13 +471,7 @@ export function TerminalBlock({
         } else if (lowerArgStr === "about" || lowerArgStr === "/about") {
           output = `[+] Navigating to /about...`;
           router.push("/about");
-        } else if (lowerArgStr === "contact" || lowerArgStr === "/contact") {
-          output = `[+] Navigating to /contact...`;
-          router.push("/contact");
-        } else if (lowerArgStr === "resume" || lowerArgStr === "/resume") {
-          output = `[+] Navigating to /resume...`;
-          router.push("/resume");
-        } else if (lowerArgStr.includes("r41n.conf") || lowerArgStr.includes("readme")) {
+        } else if (lowerArgStr.includes("arcana.conf") || lowerArgStr.includes("readme")) {
           output = `cd: not a directory: ${argStr} (use 'cat ${argStr}' to view content)`;
         } else {
           output = `cd: no such file or directory: ${argStr}\nType 'ls' to see available directories.`;
@@ -554,14 +535,14 @@ export function TerminalBlock({
       // 10. CAT COMMANDS & FILE READING
       else if (mainCmd === "cat") {
         if (!argStr) {
-          output = `usage: cat <filename>\nAvailable files: r41n.conf, README.md, /etc/profile, /etc/tools`;
+          output = `usage: cat <filename>\nAvailable files: arcana.conf, README.md, /etc/profile, /etc/tools`;
         } else if (
-          lowerArgStr.includes("r41n.conf") ||
+          lowerArgStr.includes("arcana.conf") ||
           lowerArgStr.includes("profile")
         ) {
-          const p = activePresets.find((x) => x.label === "r41n.conf");
+          const p = activePresets.find((x) => x.label === "arcana.conf");
           output = p ? p.output : DEFAULT_PRESETS[0].output;
-          setActivePreset("r41n.conf");
+          setActivePreset("arcana.conf");
         } else if (
           lowerArgStr.includes("readme") ||
           lowerArgStr.includes("readme.md")
@@ -578,12 +559,10 @@ export function TerminalBlock({
           output = p ? p.output : DEFAULT_PRESETS[2].output;
           setActivePreset("tools");
         } else if (
-          lowerArgStr === "projects" ||
           lowerArgStr === "writeups" ||
           lowerArgStr === "notes" ||
           lowerArgStr === "research" ||
-          lowerArgStr === "about" ||
-          lowerArgStr === "contact"
+          lowerArgStr === "about"
         ) {
           output = `cat: ${argStr}: Is a directory (use 'ls ${argStr}' or 'cd ${argStr}')`;
         } else {
@@ -592,12 +571,12 @@ export function TerminalBlock({
       }
 
       // 11. DIRECT PRESET ALIASES
-      else if (lower === "r41n.conf" || lower === "profile") {
-        const p = activePresets.find((x) => x.label === "r41n.conf");
+      else if (lower === "arcana.conf" || lower === "profile") {
+        const p = activePresets.find((x) => x.label === "arcana.conf");
         output = p ? p.output : DEFAULT_PRESETS[0].output;
-        setActivePreset("r41n.conf");
+        setActivePreset("arcana.conf");
       } else if (lower.includes("neofetch") || lower === "sysinfo" || lower === "fetch") {
-        output = `  /\\_/\\       r41n@0xraiven
+        output = `  /\\_/\\       arcana@0xraiven
  ( o.o )      ----------------
   > ^ <       OS: Arch Linux x86_64
 0xraiven::lab Host: Proxmox VE 8.2 (Homelab)
@@ -628,33 +607,24 @@ export function TerminalBlock({
       // 12. LS / DIR COMMANDS
       else if (mainCmd === "ls" || mainCmd === "dir") {
         if (!argStr || argStr === "." || argStr === "./") {
-          output = `drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 projects/
-drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 writeups/
-drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 notes/
-drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 research/
-drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 about/
-drwxr-xr-x  r41n  staff   4096 Oct 10 01:28 contact/
--rw-r--r--  r41n  staff   1024 Oct 10 01:28 r41n.conf
--rw-r--r--  r41n  staff   2048 Oct 10 01:28 README.md`;
-        } else if (lowerArgStr === "projects") {
-          output = `drwxr-xr-x  r41n  staff   4096 persisthunt/
-drwxr-xr-x  r41n  staff   4096 phishguard/
-drwxr-xr-x  r41n  staff   4096 owt-bandit/
-drwxr-xr-x  r41n  staff   4096 veil/
-drwxr-xr-x  r41n  staff   4096 gameoptimizer/
-drwxr-xr-x  r41n  staff   4096 dotfiles/`;
+          output = `drwxr-xr-x  arcana  staff   4096 Oct 10 01:28 writeups/
+drwxr-xr-x  arcana  staff   4096 Oct 10 01:28 notes/
+drwxr-xr-x  arcana  staff   4096 Oct 10 01:28 research/
+drwxr-xr-x  arcana  staff   4096 Oct 10 01:28 about/
+-rw-r--r--  arcana  staff   1024 Oct 10 01:28 arcana.conf
+-rw-r--r--  arcana  staff   2048 Oct 10 01:28 README.md`;
         } else if (lowerArgStr === "writeups") {
-          output = `-rw-r--r--  r41n  staff   4096 ssrf-lab.md
--rw-r--r--  r41n  staff   4096 authoring-verification.md`;
+          output = `-rw-r--r--  arcana  staff   4096 ssrf-lab.md
+-rw-r--r--  arcana  staff   4096 authoring-verification.md`;
         } else if (lowerArgStr === "notes") {
-          output = `-rw-r--r--  r41n  staff   4096 linux-persistence-fundamentals.md
--rw-r--r--  r41n  staff   4096 cron-persistence.md
--rw-r--r--  r41n  staff   4096 ssh-persistence.md
--rw-r--r--  r41n  staff   4096 systemd-persistence.md
--rw-r--r--  r41n  staff   4096 suid-sgid.md`;
+          output = `-rw-r--r--  arcana  staff   4096 linux-persistence-fundamentals.md
+-rw-r--r--  arcana  staff   4096 cron-persistence.md
+-rw-r--r--  arcana  staff   4096 ssh-persistence.md
+-rw-r--r--  arcana  staff   4096 systemd-persistence.md
+-rw-r--r--  arcana  staff   4096 suid-sgid.md`;
         } else if (lowerArgStr === "research") {
-          output = `drwxr-xr-x  r41n  staff   4096 ad-kerberos-relays/
-drwxr-xr-x  r41n  staff   4096 cloud-iam-privesc/`;
+          output = `drwxr-xr-x  arcana  staff   4096 ad-kerberos-relays/
+drwxr-xr-x  arcana  staff   4096 cloud-iam-privesc/`;
         } else {
           output = `ls: cannot access '${argStr}': No such file or directory`;
         }
@@ -668,12 +638,9 @@ drwxr-xr-x  r41n  staff   4096 cloud-iam-privesc/`;
             ? history.map((h, i) => `  ${i + 1}  ${h}`).join("\n")
             : `  1  ${cmd}`;
         setActivePreset("");
-      } else if (lower === "socials" || lower === "contact" || lower === "links") {
+      } else if (lower === "socials" || lower === "links") {
         output = `github     :: https://github.com/0xraiven
-x/twitter  :: https://x.com/0xraiven
-linkedin   :: https://linkedin.com/in/0xraiven
-email      :: 0xraiven@proton.me
-[+] Tip: Type 'cd contact' or 'goto contact' to open the contact page.`;
+x/twitter  :: https://x.com/0xraiven`;
         setActivePreset("");
       } else if (lower === "help" || lower === "man" || lower === "?") {
         const p = activePresets.find((x) => x.label === "help");
@@ -722,7 +689,7 @@ email      :: 0xraiven@proton.me
     setActivePreset(activePresets[0]?.label || "");
     setSessionCommands([
       {
-        cmd: activePresets[0]?.cmd || "cat /etc/profile/r41n.conf",
+        cmd: activePresets[0]?.cmd || "cat /etc/codex/arcana.conf",
         output: activePresets[0]?.output || "",
       },
     ]);
@@ -900,7 +867,7 @@ email      :: 0xraiven@proton.me
               {/* Prompt execution line */}
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="text-accent font-bold select-none shrink-0 font-mono text-[11px] sm:text-xs">
-                  <span className="hidden sm:inline">r41n@0xraiven:~$</span>
+                  <span className="hidden sm:inline">arcana@0xraiven:~$</span>
                   <span className="sm:hidden">&gt;</span>
                 </span>
                 <span
@@ -936,7 +903,7 @@ email      :: 0xraiven@proton.me
               className="flex items-center gap-1.5 sm:gap-2 pt-1 font-mono text-[11px] sm:text-xs"
             >
               <span className="text-accent font-bold select-none shrink-0">
-                <span className="hidden sm:inline">r41n@0xraiven:~$</span>
+                <span className="hidden sm:inline">arcana@0xraiven:~$</span>
                 <span className="sm:hidden">&gt;</span>
               </span>
               <div className="relative flex-1 flex items-center min-w-0">
@@ -973,7 +940,7 @@ email      :: 0xraiven@proton.me
           {!interactive && (
             <div className="flex items-center gap-1 pt-1 font-mono text-[11px] sm:text-xs">
               <span className="text-accent font-bold select-none shrink-0">
-                <span className="hidden sm:inline">r41n@0xraiven:~$</span>
+                <span className="hidden sm:inline">arcana@0xraiven:~$</span>
                 <span className="sm:hidden">&gt;</span>
               </span>
               <span className="inline-block w-1.5 sm:w-2 h-3 sm:h-3.5 bg-accent animate-pulse" />

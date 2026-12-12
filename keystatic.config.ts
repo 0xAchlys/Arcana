@@ -99,56 +99,6 @@ export default config({
     writeups: buildArticleCollection("writeups"),
     notes: buildArticleCollection("notes"),
     research: buildArticleCollection("research"),
-    projects: collection({
-      label: "Projects",
-      slugField: "title",
-      path: "content/projects/*/",
-      format: { contentField: "body" },
-      schema: {
-        title: fields.slug({ name: { label: "Title" } }),
-        description: fields.text({ label: "Description", multiline: true }),
-        status: fields.select({
-          label: "Status",
-          options: PROJECT_STATUS_OPTIONS,
-          defaultValue: "building",
-        }),
-        category: fields.select({
-          label: "Category",
-          options: PROJECT_CATEGORY_OPTIONS,
-          defaultValue: "red-team-tooling",
-        }),
-        technologies: fields.array(fields.text({ label: "Technology" }), {
-          label: "Technologies",
-          itemLabel: (p) => p.value,
-        }),
-        githubUrl: fields.url({ label: "GitHub URL" }),
-        hasReadme: fields.checkbox({
-          label: "Has README",
-          defaultValue: true,
-        }),
-        screenshots: fields.array(
-          fields.image({
-            label: "Screenshot",
-            directory: "public/images/projects",
-          }),
-          {
-            label: "Screenshots",
-          }
-        ),
-        relatedWriteupSlugs: fields.array(fields.text({ label: "Slug" }), {
-          label: "Related Writeup Slugs",
-          itemLabel: (p) => p.value,
-        }),
-        body: fields.document({
-          label: "Body",
-          formatting: true,
-          dividers: true,
-          links: true,
-          images: { directory: "public/images/projects" },
-          componentBlocks,
-        }),
-      },
-    }),
   },
   singletons: {
     siteSettings: singleton({
@@ -158,7 +108,7 @@ export default config({
       schema: {
         siteTitle: fields.text({
           label: "Site Title",
-          defaultValue: "r41n • Security Knowledge Base",
+          defaultValue: "Arcana • Security Codex",
         }),
         siteDescription: fields.text({
           label: "Site Description",
@@ -177,7 +127,7 @@ export default config({
       path: "content/homepage/",
       format: { data: "json" },
       schema: {
-        name: fields.text({ label: "Handle", defaultValue: "r41n" }),
+        name: fields.text({ label: "Handle", defaultValue: "Arcana" }),
         tagline: fields.text({
           label: "Tagline",
           defaultValue: "Offensive Security • Red Team • Cloud Security",

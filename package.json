@@ -1,13 +1,12 @@
 {
-  "name": "r41n",
+  "name": "arcana",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "sync:repos": "tsx scripts/sync-repos.ts",
     "build:search": "tsx scripts/build-search-index.ts",
-    "predev": "npm run sync:repos && npm run build:search",
+    "predev": "npm run build:search",
     "dev": "next dev",
-    "prebuild": "npm run sync:repos && npm run build:search",
+    "prebuild": "npm run build:search",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

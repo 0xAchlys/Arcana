@@ -8,14 +8,6 @@ import type {
 
 export type { ArticleCategory, ArticleKind, ProjectCategory, ProjectStatus, HTBDifficulty };
 
-declare module "js-yaml" {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  export function dump(obj: any, opts?: any): string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  export function load(str: string): any;
-}
-
-
 export interface ArticleMeta {
   kind: ArticleKind;
   title: string;

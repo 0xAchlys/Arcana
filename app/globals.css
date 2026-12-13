@@ -194,6 +194,12 @@ html.light,
 * {
   box-sizing: border-box;
   border-color: var(--border);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 html {
@@ -205,6 +211,13 @@ body {
   min-height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -286,24 +299,14 @@ pre {
   animation-delay: 470ms;
 }
 
-/* Custom Matrix Scrollbar */
+/* Hidden scrollbars retain native scrolling and preserve the Lenis experience. */
 .terminal-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) var(--surface);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .terminal-scrollbar::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-.terminal-scrollbar::-webkit-scrollbar-track {
-  background: var(--surface);
-}
-
-.terminal-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 2px;
+  display: none;
 }
 
 /* Modal and Command Palette Opening Animations */

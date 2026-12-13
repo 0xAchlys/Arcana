@@ -29,6 +29,7 @@ const OPEN_SPRING = {
 };
 
 const HOLD_MS = 80;
+const LOGO_SIZE = 160;
 const BASE_PATH = process.env.NODE_ENV === "production" ? "/Arcana" : "";
 
 function stripBasePath(pathname: string): string {
@@ -169,16 +170,56 @@ export function PageTransition({ children }: PageTransitionProps) {
             animate={{ x: isClosed ? "0%" : "-100%" }}
             transition={isClosed ? CLOSE_SPRING : OPEN_SPRING}
             onAnimationComplete={handleCurtainComplete}
-            className="w-1/2 h-full bg-surface will-change-transform"
-          />
+            className="relative w-1/2 h-full overflow-hidden bg-surface will-change-transform"
+          >
+            <div
+              className="absolute left-full top-1/2 z-10 h-40 w-40 -translate-x-1/2 -translate-y-1/2"
+              style={{ clipPath: "inset(0 50% 0 0)" }}
+            >
+              <img
+                src={`${BASE_PATH}/logo.png`}
+                alt=""
+                width={LOGO_SIZE}
+                height={LOGO_SIZE}
+                className="hidden dark:block h-40 w-40 object-contain"
+              />
+              <img
+                src={`${BASE_PATH}/logo-light.png`}
+                alt=""
+                width={LOGO_SIZE}
+                height={LOGO_SIZE}
+                className="block dark:hidden h-40 w-40 object-contain"
+              />
+            </div>
+          </motion.div>
 
           <motion.div
             key="curtain-right"
             initial={{ x: phase === "opening" ? "0%" : "100%" }}
             animate={{ x: isClosed ? "0%" : "100%" }}
             transition={isClosed ? CLOSE_SPRING : OPEN_SPRING}
-            className="w-1/2 h-full bg-surface will-change-transform"
-          />
+            className="relative w-1/2 h-full overflow-hidden bg-surface will-change-transform"
+          >
+            <div
+              className="absolute left-0 top-1/2 z-10 h-40 w-40 -translate-x-1/2 -translate-y-1/2"
+              style={{ clipPath: "inset(0 0 0 50%)" }}
+            >
+              <img
+                src={`${BASE_PATH}/logo.png`}
+                alt=""
+                width={LOGO_SIZE}
+                height={LOGO_SIZE}
+                className="hidden dark:block h-40 w-40 object-contain"
+              />
+              <img
+                src={`${BASE_PATH}/logo-light.png`}
+                alt=""
+                width={LOGO_SIZE}
+                height={LOGO_SIZE}
+                className="block dark:hidden h-40 w-40 object-contain"
+              />
+            </div>
+          </motion.div>
         </div>
       )}
 

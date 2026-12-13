@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { GlassSurface } from "./GlassSurface";
 import { TopbarSearch } from "./TopbarSearch";
+import { ArcanaLogo } from "./ArcanaLogo";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { useUI } from "@/providers";
 
@@ -33,8 +36,11 @@ function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export function TopBar({ githubUrl = "https://github.com/0xachlys" }: TopBarProps) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { theme, resolvedTheme, cycleTheme } = useUI();
   const [scrolled, setScrolled] = useState(false);
+  const [mastheadGone, setMastheadGone] = useState(false);
   const username = githubUrl.replace(/\/+$/, "").split("/").pop() || "0xachlys";
 
   useEffect(() => {
@@ -43,6 +49,30 @@ export function TopBar({ githubUrl = "https://github.com/0xachlys" }: TopBarProp
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // On "/", show the TopBar brand only once the page masthead scrolls out of view
+  useEffect(() => {
+    if (!isHome) return;
+
+    const target = document.getElementById("codex-masthead-title");
+    if (!target) {
+      const onScrollCheck = () => setMastheadGone((window.scrollY || 0) > 72);
+      onScrollCheck();
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      return () => window.removeEventListener("scroll", onScrollCheck);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setMastheadGone(!entry.isIntersecting);
+      },
+      { rootMargin: "-56px 0px 0px 0px", threshold: 0 }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  const showBrand = !isHome || mastheadGone;
 
   return (
     <header
@@ -55,13 +85,31 @@ export function TopBar({ githubUrl = "https://github.com/0xachlys" }: TopBarProp
         style={{ borderRadius: 0 }}
       >
         <div className="max-w-6xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-4">
-          {/* LEFT: Title */}
-          <Link
-            href="/"
-            className="font-serif font-semibold text-lg text-text-primary hover:text-accent tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded px-1 py-0.5 shrink-0 active:scale-[0.98]"
+          {/* LEFT: Logo & Title (hands off smoothly from homepage masthead) */}
+          <motion.div
+            initial={false}
+            animate={{
+              opacity: showBrand ? 1 : 0,
+              y: showBrand ? 0 : -6,
+              scale: showBrand ? 1 : 0.96,
+            }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            style={{ pointerEvents: showBrand ? "auto" : "none" }}
+            className="shrink-0"
           >
-            Arcana
-          </Link>
+            <Link
+              href="/"
+              aria-hidden={!showBrand}
+              tabIndex={showBrand ? 0 : -1}
+              className="flex items-center gap-2.5 font-serif font-semibold text-lg text-text-primary hover:text-accent tracking-[0.2em] uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded px-1 py-0.5 group active:scale-[0.98]"
+            >
+              <ArcanaLogo
+                size={24}
+                className="w-6 h-6 transition-transform duration-200 group-hover:scale-105"
+              />
+              <span>Arcana</span>
+            </Link>
+          </motion.div>
 
           {/* RIGHT: Search + GitHub Username + Theme */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">

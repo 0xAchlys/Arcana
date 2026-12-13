@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
 import { DocumentContent } from "@/components/content/DocumentRenderer";
 import { StayTuned } from "@/components/content/StayTuned";
+import { ArchiveBrowser } from "@/components/content/ArchiveBrowser";
 import { getArticleBySlug, getArticles } from "@/lib/articles";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Tag, ShieldAlert } from "lucide-react";
 
@@ -176,68 +177,41 @@ export default async function WriteupDetailPage({ params }: WriteupPageProps) {
 
   return (
     <KnowledgeBaseLayout>
-      <div className="space-y-8 font-mono">
-        {/* Navigation & Breadcrumb */}
-        <header className="space-y-2 border-b border-border pb-4">
-          <div className="text-xs text-text-secondary flex items-center gap-1.5 min-w-0 flex-wrap">
-            <Link href="/writeups" className="hover:text-accent flex items-center gap-1 shrink-0">
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>writeups</span>
-            </Link>
-            <span className="shrink-0">/</span>
-            <span className="text-text-primary font-semibold break-all">{slug}</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-text-primary uppercase flex items-center gap-2 min-w-0">
-              <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0" />
-              <span className="truncate">{categoryLabel} Writeups</span>
-            </h1>
-            <span className="text-xs text-text-secondary whitespace-nowrap shrink-0">
-              [{categoryArticles.length} writeups]
+      <div className="space-y-10">
+        <header className="space-y-4 border-b border-border pb-6">
+          <div className="flex items-center justify-between text-xs font-mono text-text-secondary">
+            <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+              <Link href="/writeups" className="hover:text-accent inline-flex items-center gap-1 shrink-0 transition-colors">
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>writeups</span>
+              </Link>
+              <span className="shrink-0">/</span>
+              <span className="text-text-primary font-semibold break-all">{slug}</span>
+            </div>
+            <span className="whitespace-nowrap shrink-0">
+              {categoryArticles.length} {categoryArticles.length === 1 ? "writeup" : "writeups"}
             </span>
           </div>
+
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
+            {categoryLabel}
+          </h1>
         </header>
 
         {categoryArticles.length === 0 ? (
           <StayTuned
-            sector={`Writeups · ${categoryLabel}`}
+            title={`${categoryLabel} Writeups`}
             category={slug}
-            description={`No published writeups currently exist in the ${categoryLabel} category. Walkthroughs and lab notes are actively being prepared.`}
+            description={`No published writeups currently exist in ${categoryLabel}.`}
             returnUrl="/writeups"
             returnLabel="Back to Writeups"
           />
         ) : (
-          <div className="space-y-3">
-            {categoryArticles.map((item) => (
-              <article
-                key={item.slug}
-                className="p-4 rounded border border-border bg-surface hover:border-accent/40 transition-colors group space-y-2.5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-text-secondary">
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-surface-2 border border-border font-semibold text-text-primary">
-                    {item.category}
-                  </span>
-                  {item.date && <span>{item.date}</span>}
-                </div>
-
-                <div>
-                  <Link
-                    href={`/writeups/${item.slug}`}
-                    className="text-base font-bold text-text-primary group-hover:text-accent transition-colors flex items-center justify-between"
-                  >
-                    <span>{item.title}</span>
-                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-accent shrink-0 ml-2" />
-                  </Link>
-
-                  {item.description && (
-                    <p className="text-xs text-text-secondary leading-relaxed mt-1 font-sans">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <ArchiveBrowser
+            articles={categoryArticles}
+            basePath="/writeups"
+            fallbackTag={slug}
+          />
         )}
       </div>
     </KnowledgeBaseLayout>

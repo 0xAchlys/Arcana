@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArcanaLogo } from "./ArcanaLogo";
 
 export interface FooterProps {
   githubUrl?: string;
@@ -15,14 +16,13 @@ export function Footer({
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="Arcana Sigil" width={20} height={20} className="w-5 h-5" />
+            <ArcanaLogo size={20} className="w-5 h-5" />
             <span className="font-serif font-semibold tracking-[0.2em] uppercase text-sm text-text-primary">
               Arcana
             </span>
           </div>
           <p className="text-xs font-sans text-text-secondary max-w-md">
-            Security codex: offensive research, lab writeups, and technical field notes.
+            My personal field archive of security notes, lab walkthroughs, and things I break and document along the way.
           </p>
         </div>
 

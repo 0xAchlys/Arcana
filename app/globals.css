@@ -32,12 +32,6 @@
   --liquid-bevel-top: rgba(255, 255, 255, 0.08);
   --liquid-bevel-bottom: rgba(0, 0, 0, 0.25);
   --liquid-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
-
-  /* Bulb Neon/Filament tokens (Dark) */
-  --bulb-text: #f2eeea;
-  --bulb-glow-core: #ffffff;
-  --bulb-glow-mid: rgba(255, 255, 255, 0.85);
-  --bulb-glow-far: rgba(255, 255, 255, 0.4);
 }
 
 /* Explicit Dark Theme: Dark Obsidian with Wine Red palette */
@@ -65,12 +59,6 @@ html.dark,
   --liquid-bevel-top: rgba(255, 255, 255, 0.08);
   --liquid-bevel-bottom: rgba(0, 0, 0, 0.25);
   --liquid-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
-
-  /* Bulb Neon tokens (Dark) */
-  --bulb-text: #f2eeea;
-  --bulb-glow-core: #ffffff;
-  --bulb-glow-mid: rgba(255, 255, 255, 0.85);
-  --bulb-glow-far: rgba(255, 255, 255, 0.4);
   color-scheme: dark;
 }
 
@@ -99,12 +87,6 @@ html.light,
   --liquid-bevel-top: rgba(255, 255, 255, 0.75);
   --liquid-bevel-bottom: rgba(55, 30, 36, 0.04);
   --liquid-shadow: 0 8px 24px -4px rgba(45, 25, 30, 0.06);
-
-  /* Bulb Filament tokens (Light) */
-  --bulb-text: #120e10;
-  --bulb-glow-core: rgba(18, 14, 16, 0.85);
-  --bulb-glow-mid: rgba(158, 27, 50, 0.45);
-  --bulb-glow-far: rgba(158, 27, 50, 0.2);
   color-scheme: light;
 }
 
@@ -133,12 +115,6 @@ html.light,
     --liquid-bevel-top: rgba(255, 255, 255, 0.75);
     --liquid-bevel-bottom: rgba(55, 30, 36, 0.04);
     --liquid-shadow: 0 8px 24px -4px rgba(45, 25, 30, 0.06);
-
-    /* Bulb Filament tokens (Light) */
-    --bulb-text: #120e10;
-    --bulb-glow-core: rgba(18, 14, 16, 0.85);
-    --bulb-glow-mid: rgba(158, 27, 50, 0.45);
-    --bulb-glow-far: rgba(158, 27, 50, 0.2);
     color-scheme: light;
   }
 }
@@ -363,45 +339,6 @@ pre {
   animation: modalContentEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Smooth Accordion Slide Down for Sidebar Dropdowns */
-.accordion-content-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out;
-  pointer-events: none;
-}
-
-.accordion-content-expand {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease-out;
-  pointer-events: auto;
-}
-
-.accordion-inner {
-  overflow: hidden;
-}
-
-/* Floating Dropdown Slide Down Menu */
-@keyframes dropdownSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-dropdown-slide-down {
-  animation: dropdownSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: top right;
-}
-
 /* Topbar Search Dropdown Revealing Animations */
 @keyframes searchReveal {
   from {
@@ -604,4 +541,31 @@ pre {
 
 .arcana-card-hover:active {
   transform: translateY(0) scale(0.992);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }

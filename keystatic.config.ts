@@ -13,8 +13,6 @@ import {
 } from "./lib/keystatic-blocks";
 import {
   ARTICLE_CATEGORY_OPTIONS,
-  PROJECT_CATEGORY_OPTIONS,
-  PROJECT_STATUS_OPTIONS,
   ARTICLE_KIND_OPTIONS,
   HTB_DIFFICULTY_OPTIONS,
 } from "./lib/taxonomy";
@@ -122,37 +120,6 @@ export default config({
         }),
       },
     }),
-    homepage: singleton({
-      label: "Homepage",
-      path: "content/homepage/",
-      format: { data: "json" },
-      schema: {
-        name: fields.text({ label: "Handle", defaultValue: "Arcana" }),
-        tagline: fields.text({
-          label: "Tagline",
-          defaultValue: "Offensive Security • Red Team • Cloud Security",
-        }),
-        profileImage: fields.image({
-          label: "Profile Image",
-          directory: "public/images",
-        }),
-        profileTerminal: fields.array(
-          fields.object({
-            command: fields.text({ label: "Command" }),
-            output: fields.text({ label: "Output", multiline: true }),
-          }),
-          {
-            label: "Profile Terminal Lines",
-            itemLabel: (p) => p.fields.command.value || "Command",
-          }
-        ),
-        intro: fields.document({
-          label: "Intro",
-          formatting: true,
-          links: true,
-        }),
-      },
-    }),
     about: singleton({
       label: "About",
       path: "content/about/",
@@ -165,23 +132,6 @@ export default config({
           links: true,
           images: true,
           componentBlocks,
-        }),
-      },
-    }),
-    resume: singleton({
-      label: "Resume",
-      path: "content/resume/",
-      format: { data: "json" },
-      schema: {
-        pdfFile: fields.file({
-          label: "Resume PDF",
-          directory: "public/resume",
-          publicPath: "/resume",
-        }),
-        summary: fields.document({
-          label: "Summary",
-          formatting: true,
-          links: true,
         }),
       },
     }),

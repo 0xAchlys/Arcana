@@ -53,10 +53,10 @@ status      :: building
   {
     label: "neofetch",
     cmd: "neofetch",
-    output: `  /\\_/\\       arcana@0xraiven
+    output: `  /\\_/\\       arcana@0xachlys
  ( o.o )      ----------------
   > ^ <       OS: Arch Linux x86_64
-0xraiven::lab Host: Proxmox VE 8.2 (Homelab)
+0xachlys::lab Host: Proxmox VE 8.2 (Homelab)
               Kernel: 6.10.10-hardened
               Uptime: 42d, 13h, 37m
               Shell: zsh 5.9 (x86_64)
@@ -78,8 +78,8 @@ status      :: building
     label: "whoami",
     cmd: "whoami",
     output: `uid=1000(arcana) gid=1000(security) groups=1000(security),27(sudo),998(wheel),999(docker)
-identity   :: Arcana (0xraiven)
-profile    :: https://github.com/0xraiven
+identity   :: Arcana (0xachlys)
+profile    :: https://github.com/0xachlys
 pgp-id     :: 0x4A1F9B3C2D8E00FA
 role       :: Security Engineering & Research
 status     :: active / defensive evasion & tooling`,
@@ -120,7 +120,7 @@ status     :: active / defensive evasion & tooling`,
   },
 ];
 
-const README_CONTENT = `# Arcana // 0xraiven
+const README_CONTENT = `# Arcana // 0xachlys
 --------------------------------------------------
 Offensive Security • Red Team • Cloud Security
 Specialized in adversary simulation, Active Directory labs,
@@ -350,8 +350,7 @@ export function TerminalBlock({
   className = "",
 }: TerminalBlockProps) {
   const router = useRouter();
-  const { theme, resolvedTheme, setTheme, openCommandPalette, toggleMobileSidebar } =
-    useUI();
+  const { theme, resolvedTheme, setTheme, openCommandPalette } = useUI();
 
   // Directly check whether light theme is currently active
   const isLight = resolvedTheme === "light";
@@ -518,14 +517,7 @@ export function TerminalBlock({
         setActivePreset("");
       }
 
-      // 8. SIDEBAR / MENU
-      else if (mainCmd === "sidebar" || mainCmd === "menu") {
-        toggleMobileSidebar();
-        output = `[+] Toggled mobile navigation drawer.`;
-        setActivePreset("");
-      }
-
-      // 9. COPY
+      // 8. COPY
       else if (mainCmd === "copy" || mainCmd === "clip") {
         handleCopy();
         output = `[+] Terminal session copied to system clipboard.`;
@@ -576,10 +568,10 @@ export function TerminalBlock({
         output = p ? p.output : DEFAULT_PRESETS[0].output;
         setActivePreset("arcana.conf");
       } else if (lower.includes("neofetch") || lower === "sysinfo" || lower === "fetch") {
-        output = `  /\\_/\\       arcana@0xraiven
+        output = `  /\\_/\\       arcana@0xachlys
  ( o.o )      ----------------
   > ^ <       OS: Arch Linux x86_64
-0xraiven::lab Host: Proxmox VE 8.2 (Homelab)
+0xachlys::lab Host: Proxmox VE 8.2 (Homelab)
               Kernel: 6.10.10-hardened
               Uptime: 42d, 13h, 37m
               Shell: zsh 5.9 (x86_64)
@@ -639,8 +631,8 @@ drwxr-xr-x  arcana  staff   4096 cloud-iam-privesc/`;
             : `  1  ${cmd}`;
         setActivePreset("");
       } else if (lower === "socials" || lower === "links") {
-        output = `github     :: https://github.com/0xraiven
-x/twitter  :: https://x.com/0xraiven`;
+        output = `github     :: https://github.com/0xachlys
+x/twitter  :: https://x.com/0xachlys`;
         setActivePreset("");
       } else if (lower === "help" || lower === "man" || lower === "?") {
         const p = activePresets.find((x) => x.label === "help");
@@ -669,7 +661,6 @@ x/twitter  :: https://x.com/0xraiven`;
       router,
       setTheme,
       theme,
-      toggleMobileSidebar,
       toggleTheme,
     ]
   );
@@ -867,7 +858,7 @@ x/twitter  :: https://x.com/0xraiven`;
               {/* Prompt execution line */}
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="text-accent font-bold select-none shrink-0 font-mono text-[11px] sm:text-xs">
-                  <span className="hidden sm:inline">arcana@0xraiven:~$</span>
+                  <span className="hidden sm:inline">arcana@0xachlys:~$</span>
                   <span className="sm:hidden">&gt;</span>
                 </span>
                 <span
@@ -903,7 +894,7 @@ x/twitter  :: https://x.com/0xraiven`;
               className="flex items-center gap-1.5 sm:gap-2 pt-1 font-mono text-[11px] sm:text-xs"
             >
               <span className="text-accent font-bold select-none shrink-0">
-                <span className="hidden sm:inline">arcana@0xraiven:~$</span>
+                <span className="hidden sm:inline">arcana@0xachlys:~$</span>
                 <span className="sm:hidden">&gt;</span>
               </span>
               <div className="relative flex-1 flex items-center min-w-0">
@@ -940,7 +931,7 @@ x/twitter  :: https://x.com/0xraiven`;
           {!interactive && (
             <div className="flex items-center gap-1 pt-1 font-mono text-[11px] sm:text-xs">
               <span className="text-accent font-bold select-none shrink-0">
-                <span className="hidden sm:inline">arcana@0xraiven:~$</span>
+                <span className="hidden sm:inline">arcana@0xachlys:~$</span>
                 <span className="sm:hidden">&gt;</span>
               </span>
               <span className="inline-block w-1.5 sm:w-2 h-3 sm:h-3.5 bg-accent animate-pulse" />

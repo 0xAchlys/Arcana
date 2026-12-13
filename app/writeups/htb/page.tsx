@@ -4,70 +4,54 @@ import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
 import { getArticles } from "@/lib/articles";
 import { StayTuned } from "@/components/content/StayTuned";
-import { ArrowLeft, ArrowRight, Box, Shield, Terminal, Zap, Skull, Layers } from "lucide-react";
-import { ScrambleText } from "@/components/animation/ScrambleText";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "HTB Writeups",
-  description: "Hack The Box machine walkthroughs, initial access footholds, and privilege escalation notes across all difficulty tiers.",
+  description:
+    "Hack The Box machine walkthroughs, initial access footholds, and privilege escalation notes across all difficulty tiers.",
 };
 
 interface DifficultyTier {
   id: "low" | "medium" | "hard" | "insane";
+  numeral: string;
   title: "Low" | "Medium" | "Hard" | "Insane";
   href: string;
-  badge: string;
-  colorClass: string;
-  borderClass: string;
-  badgeClass: string;
-  icon: React.ComponentType<{ className?: string }>;
   description: string;
 }
 
 const HTB_TIERS: DifficultyTier[] = [
   {
     id: "low",
+    numeral: "I",
     title: "Low",
     href: "/writeups/htb/low",
-    badge: "LOW / EASY",
-    colorClass: "text-emerald-400",
-    borderClass: "border-emerald-500/30 hover:border-emerald-500/60 bg-emerald-500/5",
-    badgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-400",
-    icon: Shield,
-    description: "Reconnaissance fundamentals, common CVE exploitation, misconfigurations, and standard Linux/Windows privilege escalation.",
+    description:
+      "Reconnaissance fundamentals, common CVE exploitation, misconfigurations, and standard privilege escalation.",
   },
   {
     id: "medium",
+    numeral: "II",
     title: "Medium",
     href: "/writeups/htb/medium",
-    badge: "MEDIUM",
-    colorClass: "text-amber-400",
-    borderClass: "border-amber-500/30 hover:border-amber-500/60 bg-amber-500/5",
-    badgeClass: "bg-amber-500/15 border-amber-500/30 text-amber-400",
-    icon: Zap,
-    description: "Multi-step attack paths, custom web app exploits, network pivoting, and Active Directory initial footholds.",
+    description:
+      "Multi-step attack paths, custom web app exploits, network pivoting, and Active Directory initial footholds.",
   },
   {
     id: "hard",
+    numeral: "III",
     title: "Hard",
     href: "/writeups/htb/hard",
-    badge: "HARD",
-    colorClass: "text-rose-400",
-    borderClass: "border-rose-500/30 hover:border-rose-500/60 bg-rose-500/5",
-    badgeClass: "bg-rose-500/15 border-rose-500/30 text-rose-400",
-    icon: Terminal,
-    description: "Chained exploits, source code review, binary reverse engineering, and domain privilege escalation.",
+    description:
+      "Chained exploits, source code review, binary reverse engineering, and domain privilege escalation.",
   },
   {
     id: "insane",
+    numeral: "IV",
     title: "Insane",
     href: "/writeups/htb/insane",
-    badge: "INSANE",
-    colorClass: "text-purple-400",
-    borderClass: "border-purple-500/30 hover:border-purple-500/60 bg-purple-500/5",
-    badgeClass: "bg-purple-500/15 border-purple-500/30 text-purple-400",
-    icon: Skull,
-    description: "Complex cryptography, advanced exploitation techniques, and multi-forest Active Directory environments.",
+    description:
+      "Complex cryptography, advanced exploitation techniques, and multi-forest Active Directory environments.",
   },
 ];
 
@@ -81,51 +65,41 @@ export default async function HTBOverviewPage() {
       w.tags?.some((t) => t.toLowerCase() === "htb")
   );
 
-  const quickNav = HTB_TIERS.map((tier) => ({
-    title: `HTB ${tier.title}`,
-    href: tier.href,
-    category: "htb",
-  }));
-
   return (
-    <KnowledgeBaseLayout relatedItems={quickNav}>
-      <div className="space-y-8 font-mono">
-        {/* Navigation & Breadcrumb */}
-        <header className="space-y-3 border-b border-border pb-5">
-          <div className="text-xs text-text-secondary flex items-center gap-1.5">
-            <Link href="/writeups" className="hover:text-accent flex items-center gap-1 transition-colors">
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>writeups</span>
-            </Link>
-            <span>/</span>
-            <span className="text-text-primary">htb</span>
+    <KnowledgeBaseLayout>
+      <div className="space-y-10">
+        {/* Editorial Header */}
+        <header className="space-y-4 border-b border-border pb-6">
+          <div className="flex items-center justify-between text-xs font-mono text-text-secondary">
+            <div className="flex items-center gap-1.5">
+              <Link href="/writeups" className="hover:text-accent inline-flex items-center gap-1 transition-colors">
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>writeups</span>
+              </Link>
+              <span>/</span>
+              <span className="text-text-primary font-semibold">htb</span>
+            </div>
+
+            <span>{htbWriteups.length} {htbWriteups.length === 1 ? "machine" : "machines"}</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-text-primary uppercase flex items-center gap-2">
-              <Box className="w-6 h-6 text-accent" />
-              <ScrambleText text="Hack The Box Writeups" as="span" />
-            </h1>
-            <span className="text-xs text-text-secondary">
-              [{htbWriteups.length} writeups published]
-            </span>
-          </div>
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
+            Hack The Box
+          </h1>
 
-          <p className="text-xs text-text-secondary leading-relaxed font-sans max-w-2xl">
-            Walkthroughs, initial access footholds, and privilege escalation notes for retired Hack The Box machines categorized by difficulty tier.
+          <p className="font-sans text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
+            Walkthroughs, initial access footholds, and privilege escalation notes for retired Hack The Box machines organized by difficulty tier.
           </p>
         </header>
 
         {/* Difficulty Tiers Grid */}
-        <section className="space-y-3">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-text-secondary font-semibold">
-            <Layers className="w-4 h-4 text-accent" />
-            <span>Difficulty Tiers</span>
+        <section className="space-y-4">
+          <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+            <span className="text-accent">§</span> Difficulty Tiers
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {HTB_TIERS.map((tier) => {
-              const TierIcon = tier.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {HTB_TIERS.map((tier, idx) => {
               const count = htbWriteups.filter(
                 (w) =>
                   w.category === `htb-${tier.id}` ||
@@ -136,36 +110,31 @@ export default async function HTBOverviewPage() {
                 <Link
                   key={tier.id}
                   href={tier.href}
-                  className={`group p-4 rounded-lg border transition-all duration-200 flex flex-col justify-between space-y-3 ${tier.borderClass}`}
+                  style={{ animationDelay: `${idx * 35}ms` }}
+                  className="group arcana-card-hover animate-card-in border border-border bg-surface/40 hover:bg-surface hover:border-accent/45 rounded-md p-6 flex flex-col justify-between gap-5"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <TierIcon className={`w-4 h-4 ${tier.colorClass}`} />
-                        <span className="font-bold text-text-primary text-sm group-hover:text-accent transition-colors">
-                          {tier.title} Machines
-                        </span>
-                      </div>
-                      <span
-                        className={`text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded border ${tier.badgeClass}`}
-                      >
-                        {tier.badge}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="font-serif italic text-lg text-accent font-semibold">
+                        {tier.numeral}.
+                      </span>
+                      <span className="text-[11px] text-text-secondary">
+                        {count} {count === 1 ? "machine" : "machines"}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-text-secondary font-sans leading-relaxed">
+                    <h2 className="font-serif text-2xl font-semibold text-text-primary group-hover:text-accent transition-colors">
+                      {tier.title} Machines
+                    </h2>
+
+                    <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed">
                       {tier.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-text-secondary pt-2 border-t border-border/40 font-mono">
-                    <span className="text-[11px]">
-                      {count} {count === 1 ? "machine" : "machines"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-accent text-xs group-hover:translate-x-0.5 transition-transform">
-                      <span>Browse Tier</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                  <div className="flex items-center justify-between pt-3 border-t border-border/50 text-[11px] font-mono text-text-secondary group-hover:text-accent transition-colors">
+                    <span>Browse tier</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                 </Link>
               );
@@ -173,38 +142,67 @@ export default async function HTBOverviewPage() {
           </div>
         </section>
 
-        {/* Published Writeups List */}
+        {/* Published Writeups */}
         {htbWriteups.length === 0 ? (
           <StayTuned
-            sector="Writeups · Hack The Box"
-            category="htb-machines"
-            description="Hack The Box machine writeups are actively being prepared in accordance with HTB disclosure rules for retired machines. Check back soon for walkthroughs."
+            title="Hack The Box Writeups"
+            category="htb"
+            description="Machine walkthroughs are being prepared in accordance with HTB disclosure rules for retired machines."
             returnUrl="/writeups"
-            returnLabel="Back to All Writeups"
+            returnLabel="Back to Writeups"
           />
         ) : (
-          <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-text-primary uppercase tracking-wider">
-              All HTB Writeups
-            </h2>
-            <div className="space-y-2">
-              {htbWriteups.map((item) => (
+          <section className="space-y-4">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+              <span className="text-accent">§</span> Published Machines
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {htbWriteups.map((item, idx) => (
                 <Link
                   key={item.slug}
                   href={`/writeups/${item.slug}`}
-                  className="group block p-4 rounded border border-border bg-surface hover:border-accent/50 hover:bg-surface-2 transition-all space-y-2"
+                  style={{ animationDelay: `${Math.min(idx * 35, 245)}ms` }}
+                  className="group arcana-card-hover animate-card-in border border-border bg-surface/40 hover:bg-surface hover:border-accent/45 rounded-md p-6 flex flex-col justify-between gap-4"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-text-primary group-hover:text-accent transition-colors">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-text-secondary">
+                      <span className="uppercase tracking-wider text-[10px] text-accent font-semibold">
+                        {item.htbDifficulty || item.category}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        {item.date && (
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {item.date}
+                          </span>
+                        )}
+                        {item.readingTime && (
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {item.readingTime} min
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <h3 className="font-serif text-2xl font-semibold text-text-primary group-hover:text-accent transition-colors">
                       {item.title}
-                    </span>
-                    <span className="text-xs text-text-secondary">
-                      {item.readingTime}m read
-                    </span>
+                    </h3>
+
+                    {item.description && (
+                      <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-2">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
-                  <p className="text-xs text-text-secondary font-sans line-clamp-2">
-                    {item.description}
-                  </p>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-border/50 text-[11px] font-mono text-text-secondary/80 group-hover:text-accent transition-colors">
+                    <span className="truncate">
+                      {item.tags?.slice(0, 3).join(" · ") || "htb"}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
                 </Link>
               ))}
             </div>

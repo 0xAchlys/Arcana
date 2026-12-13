@@ -1,7 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { MobileSidebar } from "@/components/navigation/MobileSidebar";
+import { MotionConfig } from "motion/react";
+import { SmoothScroll } from "@/components/animation/SmoothScroll";
+import { PageTransition } from "@/components/animation/PageTransition";
 
 export type ThemeMode = "dark" | "light" | "system";
 export type ResolvedTheme = "dark" | "light";
@@ -11,10 +13,6 @@ interface UIContextType {
   openCommandPalette: () => void;
   closeCommandPalette: () => void;
   toggleCommandPalette: () => void;
-  mobileSidebarOpen: boolean;
-  openMobileSidebar: () => void;
-  closeMobileSidebar: () => void;
-  toggleMobileSidebar: () => void;
   theme: ThemeMode;
   resolvedTheme: ResolvedTheme;
   setTheme: (theme: ThemeMode) => void;
@@ -28,10 +26,6 @@ const DEFAULT_UI_CONTEXT: UIContextType = {
   openCommandPalette: () => { },
   closeCommandPalette: () => { },
   toggleCommandPalette: () => { },
-  mobileSidebarOpen: false,
-  openMobileSidebar: () => { },
-  closeMobileSidebar: () => { },
-  toggleMobileSidebar: () => { },
   theme: "dark",
   resolvedTheme: "dark",
   setTheme: () => { },
@@ -45,19 +39,18 @@ export function useUI(): UIContextType {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [theme, setThemeState] = useState<ThemeMode>("dark");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
 
   const applyTheme = useCallback((mode: ThemeMode) => {
     if (typeof window === "undefined") return;
 
-    let resolved: ResolvedTheme = "dark";
-    if (mode === "system") {
-      resolved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    } else {
-      resolved = mode;
-    }
+    const resolved: ResolvedTheme =
+      mode === "system"
+        ? window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark"
+        : mode;
 
     setResolvedTheme(resolved);
     const root = document.documentElement;
@@ -67,7 +60,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
     root.setAttribute("data-mode", mode);
   }, []);
 
-  // Initialize theme from localStorage or default to dark
   useEffect(() => {
     try {
       const saved = localStorage.getItem("theme") as ThemeMode | null;
@@ -80,15 +72,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, [applyTheme]);
 
-  // Listen to system theme changes when in "system" mode
   useEffect(() => {
     if (theme !== "system") return;
-
     const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
-    const handleChange = () => {
-      applyTheme("system");
-    };
-
+    const handleChange = () => applyTheme("system");
     mediaQuery.addEventListener("change", handleChange);
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, [theme, applyTheme]);
@@ -124,52 +111,23 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const openMobileSidebar = useCallback(() => setMobileSidebarOpen(true), []);
-  const closeMobileSidebar = useCallback(() => setMobileSidebarOpen(false), []);
-  const toggleMobileSidebar = useCallback(
-    () => setMobileSidebarOpen((prev) => !prev),
-    []
-  );
-
-  // Global keyboard shortcuts (Escape for mobile sidebar)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Close overlays on Escape if any are open
-      if (e.key === "Escape") {
-        if (mobileSidebarOpen) {
-          e.preventDefault();
-          setMobileSidebarOpen(false);
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileSidebarOpen]);
-
-  const value: UIContextType = {
-    commandPaletteOpen,
-    openCommandPalette,
-    closeCommandPalette,
-    toggleCommandPalette,
-    mobileSidebarOpen,
-    openMobileSidebar,
-    closeMobileSidebar,
-    toggleMobileSidebar,
-    theme,
-    resolvedTheme,
-    setTheme,
-    cycleTheme,
-  };
-
   return (
-    <UIContext.Provider value={value}>
-      {children}
-      <MobileSidebar
-        isOpen={mobileSidebarOpen}
-        onClose={closeMobileSidebar}
-        onOpenSearch={openCommandPalette}
-      />
+    <UIContext.Provider
+      value={{
+        commandPaletteOpen,
+        openCommandPalette,
+        closeCommandPalette,
+        toggleCommandPalette,
+        theme,
+        resolvedTheme,
+        setTheme,
+        cycleTheme,
+      }}
+    >
+      <MotionConfig reducedMotion="user">
+        <SmoothScroll />
+        <PageTransition>{children}</PageTransition>
+      </MotionConfig>
     </UIContext.Provider>
   );
 }

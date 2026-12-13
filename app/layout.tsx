@@ -29,12 +29,12 @@ const serifFont = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://0xRaiven.github.io/Arcana"),
+  metadataBase: new URL("https://0xachlys.github.io/Arcana"),
   title: {
     default: "Arcana",
     template: "%s | Arcana",
   },
-  description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
+  description: "My personal field archive of security notes, lab walkthroughs, and things I break and document along the way.",
   keywords: [
     "Arcana",
     "Cybersecurity",
@@ -42,27 +42,27 @@ export const metadata: Metadata = {
     "Red Team",
     "Cloud Security",
     "Vulnerability Research",
-    "0xraiven",
+    "0xachlys",
   ],
-  authors: [{ name: "Arcana", url: "https://0xRaiven.github.io/Arcana" }],
+  authors: [{ name: "Arcana", url: "https://0xachlys.github.io/Arcana" }],
   creator: "Arcana",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://0xRaiven.github.io/Arcana",
+    url: "https://0xachlys.github.io/Arcana",
     siteName: "Arcana | Security Codex",
     title: "Arcana",
-    description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
+    description: "My personal field archive of security notes, lab walkthroughs, and things I break and document along the way.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Arcana",
-    description: "Arcana: Security codex, offensive security research, writeups, and technical knowledge archive.",
+    description: "My personal field archive of security notes, lab walkthroughs, and things I break and document along the way.",
   },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
     apple: "/apple-touch-icon.png",
   },

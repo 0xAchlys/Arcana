@@ -6,7 +6,6 @@ import { TopBar } from "@/components/chrome/TopBar";
 import { Footer } from "@/components/chrome/Footer";
 import { ReadingProgress } from "@/components/chrome/ReadingProgress";
 import { PageAside } from "@/components/navigation/PageAside";
-import { PageTransition } from "@/components/animation/PageTransition";
 import { TOCItem, RelatedItem } from "@/types";
 
 export interface KnowledgeBaseLayoutProps {
@@ -43,9 +42,7 @@ export function KnowledgeBaseLayout({
 
       <div className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-24 pb-20 flex items-start gap-12">
         <main id="main-content" className="flex-1 min-w-0 w-full">
-          <PageTransition>
-            {children}
-          </PageTransition>
+          {children}
         </main>
 
         {showAside && <PageAside headings={headings} relatedItems={relatedItems} />}

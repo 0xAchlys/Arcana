@@ -1,44 +1,188 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { motion } from "motion/react";
 
 export interface PageTransitionProps {
   children: React.ReactNode;
 }
 
+type CurtainPhase = "idle" | "closing" | "hold" | "opening";
+
+const CLOSE_SPRING = {
+  type: "spring" as const,
+  stiffness: 340,
+  damping: 34,
+  mass: 0.9,
+  restDelta: 0.5,
+  restSpeed: 2,
+};
+
+const OPEN_SPRING = {
+  type: "spring" as const,
+  stiffness: 260,
+  damping: 28,
+  mass: 0.9,
+  restDelta: 0.5,
+  restSpeed: 2,
+};
+
+const HOLD_MS = 80;
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/Arcana" : "";
+
+function stripBasePath(pathname: string): string {
+  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
+    const stripped = pathname.slice(BASE_PATH.length);
+    return stripped || "/";
+  }
+  return pathname || "/";
+}
+
 export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
-  const prevPathRef = useRef<string | null>(null);
-  const [sweeping, setSweeping] = useState(false);
+  const router = useRouter();
 
+  const [phase, setPhase] = useState<CurtainPhase>("idle");
+  const prevPathRef = useRef<string>(pathname);
+  const pendingHrefRef = useRef<string | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
+
+  const clearTimers = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    if (fallbackTimerRef.current !== null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  };
+
+  // Intercept internal link clicks to close curtains before swapping routes
   useEffect(() => {
-    if (prevPathRef.current === null) {
-      prevPathRef.current = pathname;
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (
+        !rawHref ||
+        rawHref.startsWith("#") ||
+        rawHref.startsWith("mailto:") ||
+        rawHref.startsWith("tel:")
+      ) {
+        return;
+      }
+
+      let url: URL;
+      try {
+        url = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+
+      const nextPath = stripBasePath(url.pathname);
+      if (nextPath.startsWith("/keystatic") || nextPath.startsWith("/api")) return;
+      if (nextPath === pathname && !url.search) return;
+
+      e.preventDefault();
+      if (pendingHrefRef.current) return;
+
+      clearTimers();
+      pendingHrefRef.current = `${nextPath}${url.search}${url.hash}`;
+      setPhase("closing");
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      clearTimers();
+    };
+  }, [pathname]);
+
+  // Open curtains once the new route mounts
+  useEffect(() => {
+    if (prevPathRef.current === pathname) return;
+    prevPathRef.current = pathname;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pendingHrefRef.current = null;
+      setPhase("idle");
       return;
     }
-    if (prevPathRef.current !== pathname) {
-      prevPathRef.current = pathname;
-      const startFrame = requestAnimationFrame(() => setSweeping(true));
-      const timer = setTimeout(() => setSweeping(false), 400);
-      return () => {
-        cancelAnimationFrame(startFrame);
-        clearTimeout(timer);
-      };
-    }
+
+    clearTimers();
+    pendingHrefRef.current = null;
+    window.dispatchEvent(new CustomEvent("arcana:scroll-top"));
+    const raf = requestAnimationFrame(() => setPhase("opening"));
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
+
+  const handleCurtainComplete = () => {
+    if (phase === "closing") {
+      setPhase("hold");
+      holdTimerRef.current = window.setTimeout(() => {
+        const nextHref = pendingHrefRef.current;
+        if (!nextHref) {
+          setPhase("opening");
+          return;
+        }
+        window.dispatchEvent(new CustomEvent("arcana:scroll-top"));
+        router.push(nextHref);
+
+        // Safety fallback in case pathname does not change
+        fallbackTimerRef.current = window.setTimeout(() => {
+          if (pendingHrefRef.current) {
+            pendingHrefRef.current = null;
+            setPhase("opening");
+          }
+        }, 650);
+      }, HOLD_MS);
+    } else if (phase === "opening") {
+      setPhase("idle");
+    }
+  };
+
+  const isClosed = phase === "closing" || phase === "hold";
+  const showCurtains = phase !== "idle";
 
   return (
     <>
-      {sweeping && (
+      {showCurtains && (
         <div
           aria-hidden="true"
-          className="fixed top-14 left-0 right-0 z-50 h-[2px] bg-accent animate-route-sweep pointer-events-none"
-        />
+          className="fixed inset-0 z-50 pointer-events-none flex overflow-hidden"
+        >
+          <motion.div
+            key="curtain-left"
+            initial={{ x: phase === "opening" ? "0%" : "-100%" }}
+            animate={{ x: isClosed ? "0%" : "-100%" }}
+            transition={isClosed ? CLOSE_SPRING : OPEN_SPRING}
+            onAnimationComplete={handleCurtainComplete}
+            className="w-1/2 h-full bg-surface will-change-transform"
+          />
+
+          <motion.div
+            key="curtain-right"
+            initial={{ x: phase === "opening" ? "0%" : "100%" }}
+            animate={{ x: isClosed ? "0%" : "100%" }}
+            transition={isClosed ? CLOSE_SPRING : OPEN_SPRING}
+            className="w-1/2 h-full bg-surface will-change-transform"
+          />
+        </div>
       )}
-      <div key={pathname} className="w-full animate-page-reveal">
-        {children}
-      </div>
+
+      <div className="w-full">{children}</div>
     </>
   );
 }

@@ -1,12 +1,10 @@
 import type {
   ArticleCategory,
   ArticleKind,
-  ProjectCategory,
-  ProjectStatus,
   HTBDifficulty,
 } from "@/lib/taxonomy";
 
-export type { ArticleCategory, ArticleKind, ProjectCategory, ProjectStatus, HTBDifficulty };
+export type { ArticleCategory, ArticleKind, HTBDifficulty };
 
 export interface ArticleMeta {
   kind: ArticleKind;
@@ -21,19 +19,6 @@ export interface ArticleMeta {
   relatedSlugs?: string[];
   readingTime?: number;
   htbDifficulty?: HTBDifficulty;
-}
-
-export interface Project {
-  title: string;
-  slug: string;
-  description: string;
-  status: ProjectStatus;
-  category: ProjectCategory;
-  technologies: string[];
-  githubUrl?: string;
-  screenshots?: string[];
-  relatedWriteupSlugs?: string[];
-  body: ContentBlock[];
 }
 
 export type ContentBlock =

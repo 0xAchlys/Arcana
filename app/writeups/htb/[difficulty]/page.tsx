@@ -5,8 +5,7 @@ import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
 import { getArticles } from "@/lib/articles";
 import { StayTuned } from "@/components/content/StayTuned";
-import { ArrowLeft, ArrowRight, Box, Shield, Terminal, Zap, Skull, Calendar, Clock } from "lucide-react";
-import { ScrambleText } from "@/components/animation/ScrambleText";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 
 const VALID_DIFFICULTIES = ["low", "medium", "hard", "insane"] as const;
 type Difficulty = (typeof VALID_DIFFICULTIES)[number];
@@ -15,50 +14,28 @@ interface DifficultyPageProps {
   params: Promise<{ difficulty: string }>;
 }
 
-const TIER_META: Record<
-  Difficulty,
-  {
-    title: string;
-    badge: string;
-    badgeClass: string;
-    colorClass: string;
-    icon: React.ComponentType<{ className?: string }>;
-    description: string;
-  }
-> = {
+const TIER_META: Record<Difficulty, { title: string; numeral: string; description: string }> = {
   low: {
     title: "Low Difficulty",
-    badge: "LOW / EASY",
-    badgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-400",
-    colorClass: "text-emerald-400",
-    icon: Shield,
+    numeral: "I",
     description:
-      "Reconnaissance fundamentals, common CVE exploitation, default configurations, and foundational Linux/Windows privilege escalation vectors.",
+      "Reconnaissance fundamentals, common CVE exploitation, default configurations, and foundational privilege escalation.",
   },
   medium: {
     title: "Medium Difficulty",
-    badge: "MEDIUM",
-    badgeClass: "bg-amber-500/15 border-amber-500/30 text-amber-400",
-    colorClass: "text-amber-400",
-    icon: Zap,
+    numeral: "II",
     description:
       "Multi-step attack paths, web application vulnerabilities, network pivoting, and Active Directory initial footholds.",
   },
   hard: {
     title: "Hard Difficulty",
-    badge: "HARD",
-    badgeClass: "bg-rose-500/15 border-rose-500/30 text-rose-400",
-    colorClass: "text-rose-400",
-    icon: Terminal,
+    numeral: "III",
     description:
       "Chained exploits, source code review, binary reverse engineering, and domain privilege escalation.",
   },
   insane: {
     title: "Insane Difficulty",
-    badge: "INSANE",
-    badgeClass: "bg-purple-500/15 border-purple-500/30 text-purple-400",
-    colorClass: "text-purple-400",
-    icon: Skull,
+    numeral: "IV",
     description:
       "Complex cryptography, advanced exploitation techniques, and multi-forest Active Directory environments.",
   },
@@ -78,7 +55,7 @@ export async function generateMetadata({ params }: DifficultyPageProps): Promise
 
   const meta = TIER_META[difficulty as Difficulty];
   return {
-    title: `HTB ${meta.title} Machines`,
+    title: `HTB ${meta.title}`,
     description: meta.description,
   };
 }
@@ -91,8 +68,6 @@ export default async function HTBDifficultyPage({ params }: DifficultyPageProps)
   }
 
   const tier = TIER_META[difficulty as Difficulty];
-  const TierIcon = tier.icon;
-
   const allWriteups = await getArticles("writeup");
   const matchingWriteups = allWriteups.filter((w) => {
     const isHtb =
@@ -103,67 +78,62 @@ export default async function HTBDifficultyPage({ params }: DifficultyPageProps)
 
     if (!isHtb) return false;
 
-    const matchesDiff =
+    return (
       w.htbDifficulty === difficulty ||
       w.category === `htb-${difficulty}` ||
-      w.tags?.some((t) => t.toLowerCase() === difficulty || (difficulty === "low" && t.toLowerCase() === "easy"));
-
-    return matchesDiff;
+      w.tags?.some(
+        (t) =>
+          t.toLowerCase() === difficulty ||
+          (difficulty === "low" && t.toLowerCase() === "easy")
+      )
+    );
   });
 
-  const otherTiers = VALID_DIFFICULTIES.filter((d) => d !== difficulty).map((d) => ({
-    title: `HTB ${TIER_META[d].title}`,
-    href: `/writeups/htb/${d}`,
-    category: "htb",
-  }));
-
   return (
-    <KnowledgeBaseLayout relatedItems={otherTiers}>
-      <div className="space-y-8 font-mono">
-        {/* Navigation & Breadcrumb */}
-        <header className="space-y-3 border-b border-border pb-5">
-          <div className="text-xs text-text-secondary flex items-center gap-1.5">
-            <Link href="/writeups" className="hover:text-accent flex items-center gap-1 transition-colors">
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>writeups</span>
-            </Link>
-            <span>/</span>
-            <Link href="/writeups/htb" className="hover:text-accent transition-colors">
-              htb
-            </Link>
-            <span>/</span>
-            <span className="text-text-primary">{difficulty}</span>
-          </div>
+    <KnowledgeBaseLayout>
+      <div className="space-y-10">
+        {/* Editorial Header */}
+        <header className="space-y-4 border-b border-border pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-text-secondary">
+            <div className="flex items-center gap-1.5">
+              <Link href="/writeups" className="hover:text-accent inline-flex items-center gap-1 transition-colors">
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>writeups</span>
+              </Link>
+              <span>/</span>
+              <Link href="/writeups/htb" className="hover:text-accent transition-colors">
+                htb
+              </Link>
+              <span>/</span>
+              <span className="text-text-primary font-semibold">{difficulty}</span>
+            </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-text-primary uppercase flex items-center gap-2">
-              <TierIcon className={`w-6 h-6 ${tier.colorClass}`} />
-              <ScrambleText text={`HTB ${tier.title} Machines`} as="span" />
-            </h1>
-            <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border ${tier.badgeClass}`}>
-              {tier.badge}
+            <span>
+              {matchingWriteups.length} {matchingWriteups.length === 1 ? "machine" : "machines"}
             </span>
           </div>
 
-          <p className="text-xs text-text-secondary leading-relaxed font-sans max-w-2xl">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
+            <span className="text-accent italic mr-2">{tier.numeral}.</span>
+            {tier.title}
+          </h1>
+
+          <p className="font-sans text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
             {tier.description}
           </p>
 
-          {/* Quick Filter Bar for other tiers */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 text-xs">
-            <span className="text-[10px] uppercase tracking-wider text-text-secondary mr-1 font-semibold">
-              Tiers:
-            </span>
+          {/* Tier Switcher */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             {VALID_DIFFICULTIES.map((d) => {
               const isCurrent = d === difficulty;
               return (
                 <Link
                   key={d}
                   href={`/writeups/htb/${d}`}
-                  className={`px-2.5 py-1 rounded text-[11px] uppercase transition-all ${
+                  className={`px-3 py-1 rounded-md text-xs font-mono uppercase tracking-wider border transition-all duration-150 ${
                     isCurrent
-                      ? `${TIER_META[d].badgeClass} font-bold shadow-xs`
-                      : "border border-border bg-surface hover:bg-surface-2 text-text-secondary hover:text-text-primary"
+                      ? "bg-accent-subtle text-accent border-accent/40 font-semibold"
+                      : "bg-surface/40 border-border text-text-secondary hover:text-text-primary hover:border-border-focus"
                   }`}
                 >
                   {d}
@@ -176,72 +146,62 @@ export default async function HTBDifficultyPage({ params }: DifficultyPageProps)
         {/* Machine Writeups */}
         {matchingWriteups.length === 0 ? (
           <StayTuned
-            sector={`Writeups · HTB ${tier.title}`}
+            title={`HTB ${tier.title}`}
             category={`htb-${difficulty}`}
-            description={`No published writeups currently exist in the ${tier.title} HTB tier. Machine walkthroughs are actively being prepared following retired machine disclosure guidelines.`}
+            description={`No published walkthroughs yet in the ${tier.title} tier.`}
             returnUrl="/writeups/htb"
-            returnLabel="Back to All HTB Tiers"
+            returnLabel="Back to HTB Tiers"
           />
         ) : (
-          <section className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-text-secondary">
-              <span>
-                {matchingWriteups.length} {matchingWriteups.length === 1 ? "Machine" : "Machines"} in {tier.title}
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              {matchingWriteups.map((machine) => (
-                <article
-                  key={machine.slug}
-                  className="group p-4 rounded-lg border border-border bg-surface hover:border-accent/50 hover:bg-surface-2 transition-all space-y-3"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <Link
-                      href={`/writeups/${machine.slug}`}
-                      className="font-bold text-base text-text-primary group-hover:text-accent transition-colors flex items-center gap-2"
-                    >
-                      <Box className="w-4 h-4 text-accent shrink-0" />
-                      <span>{machine.title}</span>
-                    </Link>
-
-                    <div className="flex items-center gap-2">
-                      <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border ${tier.badgeClass}`}>
-                        {tier.badge}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-text-secondary font-sans leading-relaxed">
-                    {machine.description}
-                  </p>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-text-secondary pt-2 border-t border-border/50 font-mono">
-                    <div className="flex items-center gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {matchingWriteups.map((machine, idx) => (
+              <Link
+                key={machine.slug}
+                href={`/writeups/${machine.slug}`}
+                style={{ animationDelay: `${Math.min(idx * 35, 245)}ms` }}
+                className="group arcana-card-hover animate-card-in border border-border bg-surface/40 hover:bg-surface hover:border-accent/45 rounded-md p-6 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-text-secondary">
+                    <span className="font-serif italic text-base text-text-secondary/50 group-hover:text-accent transition-colors">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="flex items-center gap-3">
                       {machine.date && (
-                        <div className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-text-secondary" />
-                          <span>{machine.date}</span>
-                        </div>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {machine.date}
+                        </span>
                       )}
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-accent" />
-                        <span>{machine.readingTime}m read</span>
-                      </div>
+                      {machine.readingTime && (
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {machine.readingTime} min
+                        </span>
+                      )}
                     </div>
-
-                    <Link
-                      href={`/writeups/${machine.slug}`}
-                      className="inline-flex items-center gap-1 text-accent hover:underline font-semibold"
-                    >
-                      <span>Read Writeup</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
                   </div>
-                </article>
-              ))}
-            </div>
-          </section>
+
+                  <h2 className="font-serif text-2xl font-semibold text-text-primary group-hover:text-accent transition-colors">
+                    {machine.title}
+                  </h2>
+
+                  {machine.description && (
+                    <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-2">
+                      {machine.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-border/50 text-[11px] font-mono text-text-secondary/80 group-hover:text-accent transition-colors">
+                  <span className="truncate">
+                    {machine.tags?.slice(0, 3).join(" · ") || `htb-${difficulty}`}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
         )}
       </div>
     </KnowledgeBaseLayout>

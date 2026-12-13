@@ -50,14 +50,3 @@ export const GlassSurface = React.forwardRef<HTMLDivElement, GlassSurfaceProps>(
 );
 
 GlassSurface.displayName = "GlassSurface";
-
-/**
- * Convenient semantic wrapper for glass cards
- */
-export const GlassCard = React.forwardRef<HTMLDivElement, GlassSurfaceProps>(
-  function GlassCard(props, ref) {
-    return <GlassSurface ref={ref} variant="card" {...props} />;
-  }
-);
-
-GlassCard.displayName = "GlassCard";

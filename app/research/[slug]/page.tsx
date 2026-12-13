@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
 import { DocumentContent } from "@/components/content/DocumentRenderer";
 import { StayTuned } from "@/components/content/StayTuned";
+import { ArchiveBrowser } from "@/components/content/ArchiveBrowser";
 import { getArticleBySlug, getArticles } from "@/lib/articles";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Tag, Microscope, FlaskConical } from "lucide-react";
 
@@ -167,68 +168,41 @@ export default async function ResearchDetailPage({ params }: ResearchPageProps) 
 
     return (
       <KnowledgeBaseLayout>
-        <div className="space-y-8 font-mono">
-          {/* Navigation & Breadcrumb */}
-          <header className="space-y-2 border-b border-border pb-4">
-            <div className="text-xs text-text-secondary flex items-center gap-1.5 min-w-0 flex-wrap">
-              <Link href="/research" className="hover:text-accent flex items-center gap-1 shrink-0">
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>research</span>
-              </Link>
-              <span className="shrink-0">/</span>
-              <span className="text-text-primary font-semibold break-all">{slug}</span>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-text-primary uppercase flex items-center gap-2 min-w-0">
-                <FlaskConical className="w-5 h-5 text-accent shrink-0" />
-                <span className="truncate">{label}</span>
-              </h1>
-              <span className="text-xs text-text-secondary whitespace-nowrap shrink-0">
-                [{allResearch.length} articles]
+        <div className="space-y-10">
+          <header className="space-y-4 border-b border-border pb-6">
+            <div className="flex items-center justify-between text-xs font-mono text-text-secondary">
+              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                <Link href="/research" className="hover:text-accent inline-flex items-center gap-1 shrink-0 transition-colors">
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>research</span>
+                </Link>
+                <span className="shrink-0">/</span>
+                <span className="text-text-primary font-semibold break-all">{slug}</span>
+              </div>
+              <span className="whitespace-nowrap shrink-0">
+                {allResearch.length} {allResearch.length === 1 ? "article" : "articles"}
               </span>
             </div>
+
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
+              {label}
+            </h1>
           </header>
 
           {allResearch.length === 0 ? (
             <StayTuned
-              sector={`Research · ${label}`}
+              title={label}
               category={slug}
-              description="Security vulnerability research, protocol analysis, and lab studies are currently undergoing validation and review."
+              description="Vulnerability research, protocol analysis, and lab studies are currently being prepared."
               returnUrl="/research"
               returnLabel="Back to Research"
             />
           ) : (
-            <div className="space-y-3">
-              {allResearch.map((item) => (
-                <article
-                  key={item.slug}
-                  className="p-4 rounded border border-border bg-surface hover:border-accent/40 transition-colors group space-y-2.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-text-secondary">
-                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-surface-2 border border-border font-semibold text-text-primary">
-                      {item.category}
-                    </span>
-                    {item.date && <span>{item.date}</span>}
-                  </div>
-
-                  <div>
-                    <Link
-                      href={`/research/${item.slug}`}
-                      className="text-base font-bold text-text-primary group-hover:text-accent transition-colors flex items-center justify-between"
-                    >
-                      <span>{item.title}</span>
-                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-accent shrink-0 ml-2" />
-                    </Link>
-
-                    {item.description && (
-                      <p className="text-xs text-text-secondary leading-relaxed mt-1 font-sans">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <ArchiveBrowser
+              articles={allResearch}
+              basePath="/research"
+              fallbackTag={slug}
+            />
           )}
         </div>
       </KnowledgeBaseLayout>

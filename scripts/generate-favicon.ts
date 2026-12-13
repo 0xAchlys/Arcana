@@ -42,13 +42,26 @@ async function main() {
     .png()
     .toBuffer();
 
-  const png16 = await sharp(base).ensureAlpha().resize(16, 16).png({ palette: false }).toBuffer();
-  const png32 = await sharp(base).ensureAlpha().resize(32, 32).png({ palette: false }).toBuffer();
-  const png48 = await sharp(base).ensureAlpha().resize(48, 48).png({ palette: false }).toBuffer();
-  const png180 = await sharp(base).ensureAlpha().resize(180, 180).png({ palette: false }).toBuffer();
-  const png192 = await sharp(base).ensureAlpha().resize(192, 192).png({ palette: false }).toBuffer();
-  const png512 = await sharp(base).ensureAlpha().resize(512, 512).png({ palette: false }).toBuffer();
+  const renderIcon = (size: number) => sharp(base)
+    .resize({
+      width: size,
+      height: size,
+      fit: "contain",
+      position: "centre",
+      background: { r: 11, g: 11, b: 14, alpha: 1 },
+      kernel: sharp.kernel.lanczos3,
+    })
+    .png({ palette: false, compressionLevel: 9 })
+    .toBuffer();
 
+  const png16 = await renderIcon(16);
+  const png32 = await renderIcon(32);
+  const png48 = await renderIcon(48);
+  const png180 = await renderIcon(180);
+  const png192 = await renderIcon(192);
+  const png512 = await renderIcon(512);
+
+  fs.writeFileSync(path.join(publicDir, "icon-32.png"), png32);
   fs.writeFileSync(path.join(publicDir, "apple-touch-icon.png"), png180);
   fs.writeFileSync(path.join(publicDir, "icon-192.png"), png192);
   fs.writeFileSync(path.join(publicDir, "icon-512.png"), png512);

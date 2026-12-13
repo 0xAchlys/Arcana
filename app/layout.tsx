@@ -61,14 +61,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.ico`, sizes: "any" },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon-32.png?v=2`, type: "image/png", sizes: "32x32" },
+      { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.ico?v=2`, sizes: "any" },
       {
-        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon-192.png`,
+        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon-192.png?v=2`,
         type: "image/png",
         sizes: "192x192",
       },
     ],
-    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/apple-touch-icon.png`,
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/apple-touch-icon.png?v=2`,
   },
 };
 

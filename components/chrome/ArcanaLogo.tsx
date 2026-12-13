@@ -5,12 +5,14 @@ export interface ArcanaLogoProps {
   className?: string;
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function ArcanaLogo({ size = 24, className = "w-6 h-6" }: ArcanaLogoProps) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo.png"
+        src={`${basePath}/logo.png`}
         alt="Arcana"
         width={size}
         height={size}
@@ -18,7 +20,7 @@ export function ArcanaLogo({ size = 24, className = "w-6 h-6" }: ArcanaLogoProps
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo-light.png"
+        src={`${basePath}/logo-light.png`}
         alt="Arcana"
         width={size}
         height={size}

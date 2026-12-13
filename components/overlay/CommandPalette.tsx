@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import type { SearchItem } from "@/lib/search-index";
 
+const SEARCH_INDEX_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/search-index.json`;
+
 export interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
@@ -54,7 +56,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     if (!isOpen || hasLoaded) return;
 
     let ignore = false;
-    fetch("/search-index.json")
+    fetch(SEARCH_INDEX_URL)
       .then((res) => (res.ok ? res.json() : []))
       .then((data: SearchItem[]) => {
         if (!ignore) {

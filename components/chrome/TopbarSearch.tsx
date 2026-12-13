@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import type { SearchItem } from "@/lib/search-index";
 
+const SEARCH_INDEX_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/search-index.json`;
+
 function getItemIcon(item: SearchItem) {
   if (item.category === "htb" || item.category?.startsWith("htb-") || item.tags?.includes("htb")) {
     return Box;
@@ -70,7 +72,7 @@ export function TopbarSearch() {
   // Lazy-load static search index
   const loadIndex = useCallback(() => {
     if (hasLoaded) return;
-    fetch("/search-index.json")
+    fetch(SEARCH_INDEX_URL)
       .then((res) => (res.ok ? res.json() : []))
       .then((data: SearchItem[]) => {
         setItems(data);

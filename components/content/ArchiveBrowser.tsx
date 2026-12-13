@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArticleMeta } from "@/types";
 import { ARTICLE_CATEGORY_OPTIONS } from "@/lib/taxonomy";
 import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
+import {
+  ArchiveViewMode,
+  readArchiveViewMode,
+  saveArchiveViewMode,
+  ViewModeSwitcher,
+} from "@/components/ui/ViewModeSwitcher";
 
 interface ArchiveBrowserProps {
   articles: ArticleMeta[];
@@ -28,6 +34,16 @@ export function ArchiveBrowser({
 }: ArchiveBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<ArchiveViewMode>("grid");
+
+  useEffect(() => {
+    setViewMode(readArchiveViewMode());
+  }, []);
+
+  const handleViewModeChange = (mode: ArchiveViewMode) => {
+    setViewMode(mode);
+    saveArchiveViewMode(mode);
+  };
 
   const categories = useMemo(() => {
     const map = new Map<string, number>();
@@ -122,7 +138,8 @@ export function ArchiveBrowser({
             </div>
           )}
 
-          <div className="relative w-full sm:w-60 shrink-0">
+          <div className="flex w-full items-center gap-2 sm:w-[280px] shrink-0">
+            <div className="relative flex-1">
             <Search className="w-3.5 h-3.5 text-text-secondary absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -132,16 +149,18 @@ export function ArchiveBrowser({
               aria-label="Filter entries"
               className="w-full pl-8 pr-7 py-1.5 rounded bg-surface/70 border border-border text-xs font-mono text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:border-accent/60 transition-colors"
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear filter"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            <ViewModeSwitcher value={viewMode} onChange={handleViewModeChange} />
           </div>
         </div>
 
@@ -158,7 +177,7 @@ export function ArchiveBrowser({
               Try clearing the filter or choosing another domain.
             </p>
           </motion.div>
-        ) : (
+        ) : viewMode === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <AnimatePresence mode="popLayout">
               {filtered.map((item, idx) => {
@@ -230,6 +249,43 @@ export function ArchiveBrowser({
               })}
             </AnimatePresence>
           </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={SPRING_CARD}
+            className="divide-y divide-border/70 border-y border-border/70"
+          >
+            {filtered.map((item, idx) => (
+              <motion.div
+                key={item.slug}
+                layout="position"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ ...SPRING_CARD, delay: Math.min(idx * 0.015, 0.12) }}
+              >
+                <Link
+                  href={`${basePath}/${item.slug}`}
+                  className="group -mx-3 flex flex-col justify-between gap-3 rounded px-3 py-5 transition-colors duration-150 hover:bg-surface/40 sm:flex-row sm:items-center"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-accent">
+                      <span>{String(idx + 1).padStart(2, "0")}</span>
+                      <span>{getCategoryLabel(item.category)}</span>
+                    </div>
+                    <h2 className="font-serif text-xl font-semibold text-text-primary transition-colors group-hover:text-accent sm:text-2xl">
+                      {item.title}
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-3 font-mono text-[11px] text-text-secondary">
+                    {item.readingTime && <span>{item.readingTime} min</span>}
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
         )}
       </div>
     </LayoutGroup>

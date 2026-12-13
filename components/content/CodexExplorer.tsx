@@ -5,7 +5,13 @@ import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArticleMeta } from "@/types";
 import { ARTICLE_CATEGORY_OPTIONS, ArticleKind } from "@/lib/taxonomy";
-import { ArrowRight, Calendar, Clock, LayoutGrid, List, Search, X } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
+import {
+  ArchiveViewMode,
+  readArchiveViewMode,
+  saveArchiveViewMode,
+  ViewModeSwitcher,
+} from "@/components/ui/ViewModeSwitcher";
 
 interface CodexExplorerProps {
   articles: ArticleMeta[];
@@ -46,27 +52,16 @@ export function CodexExplorer({ articles, onDomainChange }: CodexExplorerProps) 
   const [selectedDomain, setSelectedDomain] = useState<string>("ALL");
   const [selectedKind, setSelectedKind] = useState<"ALL" | ArticleKind>("ALL");
   const [query, setQuery] = useState("");
-  const [viewMode, setViewMode] = useState<"grouped" | "stream">("grouped");
+  const [viewMode, setViewMode] = useState<ArchiveViewMode>("grid");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("arcana_codex_view");
-      if (saved === "grouped" || saved === "stream") {
-        const raf = requestAnimationFrame(() => setViewMode(saved));
-        return () => cancelAnimationFrame(raf);
-      }
-    } catch {
-      // ignore storage errors
-    }
+    const raf = requestAnimationFrame(() => setViewMode(readArchiveViewMode()));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
-  const handleViewModeChange = (mode: "grouped" | "stream") => {
+  const handleViewModeChange = (mode: ArchiveViewMode) => {
     setViewMode(mode);
-    try {
-      localStorage.setItem("arcana_codex_view", mode);
-    } catch {
-      // ignore storage errors
-    }
+    saveArchiveViewMode(mode);
   };
 
   const handleDomainSelect = (domain: string) => {
@@ -192,39 +187,7 @@ export function CodexExplorer({ articles, onDomainChange }: CodexExplorerProps) 
               )}
             </div>
 
-            <div className="relative flex items-center border border-border rounded bg-surface/70 p-0.5 shrink-0">
-              {(
-                [
-                  { mode: "grouped" as const, title: "Catalog Grid", Icon: LayoutGrid },
-                  { mode: "stream" as const, title: "Index List", Icon: List },
-                ] as const
-              ).map(({ mode, title, Icon }) => {
-                const active = viewMode === mode;
-                return (
-                  <motion.button
-                    key={mode}
-                    type="button"
-                    whileTap={{ scale: 0.94 }}
-                    onClick={() => handleViewModeChange(mode)}
-                    title={title}
-                    aria-label={title}
-                    className={`relative p-1.5 rounded transition-colors duration-150 cursor-pointer ${
-                      active ? "text-accent" : "text-text-secondary hover:text-text-primary"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="codex-view-pill"
-                        transition={SPRING_SNAPPY}
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded bg-surface-2"
-                      />
-                    )}
-                    <Icon className="relative z-10 w-3.5 h-3.5" />
-                  </motion.button>
-                );
-              })}
-            </div>
+            <ViewModeSwitcher value={viewMode} onChange={handleViewModeChange} />
           </div>
         </div>
 
@@ -308,7 +271,7 @@ export function CodexExplorer({ articles, onDomainChange }: CodexExplorerProps) 
                 Try clearing the search query or switching entry type.
               </p>
             </motion.div>
-          ) : viewMode === "grouped" ? (
+          ) : viewMode === "grid" ? (
             <motion.div
               key="grouped-view"
               initial={{ opacity: 0, y: 6 }}

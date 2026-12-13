@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
 import { getArticles } from "@/lib/articles";
 import { StayTuned } from "@/components/content/StayTuned";
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { HtbWriteupList } from "@/components/content/HtbWriteupList";
 
 export const metadata: Metadata = {
   title: "HTB Writeups",
@@ -152,61 +153,7 @@ export default async function HTBOverviewPage() {
             returnLabel="Back to Writeups"
           />
         ) : (
-          <section className="space-y-4">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
-              <span className="text-accent">§</span> Published Machines
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {htbWriteups.map((item, idx) => (
-                <Link
-                  key={item.slug}
-                  href={`/writeups/${item.slug}`}
-                  style={{ animationDelay: `${Math.min(idx * 35, 245)}ms` }}
-                  className="group arcana-card-hover animate-card-in border border-border bg-surface/40 hover:bg-surface hover:border-accent/45 rounded-md p-6 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-text-secondary">
-                      <span className="uppercase tracking-wider text-[10px] text-accent font-semibold">
-                        {item.htbDifficulty || item.category}
-                      </span>
-                      <div className="flex items-center gap-3">
-                        {item.date && (
-                          <span className="inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
-                            {item.date}
-                          </span>
-                        )}
-                        {item.readingTime && (
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3" />
-                            {item.readingTime} min
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <h3 className="font-serif text-2xl font-semibold text-text-primary group-hover:text-accent transition-colors">
-                      {item.title}
-                    </h3>
-
-                    {item.description && (
-                      <p className="font-sans text-xs sm:text-sm text-text-secondary leading-relaxed line-clamp-2">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-border/50 text-[11px] font-mono text-text-secondary/80 group-hover:text-accent transition-colors">
-                    <span className="truncate">
-                      {item.tags?.slice(0, 3).join(" · ") || "htb"}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+          <HtbWriteupList items={htbWriteups} />
         )}
       </div>
     </KnowledgeBaseLayout>

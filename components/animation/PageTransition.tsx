@@ -118,10 +118,14 @@ export function PageTransition({ children }: PageTransitionProps) {
     prevPathRef.current = pathname;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      clearTimers();
       pendingHrefRef.current = null;
       delete document.documentElement.dataset.arcanaTransition;
-      setPhase("idle");
-      return;
+      const raf = requestAnimationFrame(() => {
+        setPhase("idle");
+        window.dispatchEvent(new CustomEvent("arcana:page-visible"));
+      });
+      return () => cancelAnimationFrame(raf);
     }
 
     clearTimers();

@@ -140,11 +140,6 @@ export function TopbarSearch() {
       .slice(0, 8);
   }, [items, query]);
 
-  // Reset selected index when query or filteredItems change
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
   // Auto-scroll selected item into view
   useEffect(() => {
     if (!listRef.current) return;
@@ -162,6 +157,7 @@ export function TopbarSearch() {
       setIsOpen(false);
       setIsFocused(false);
       setQuery("");
+      setSelectedIndex(0);
       inputRef.current?.blur();
       if (item.id === "action-reboot" || item.url === "#reboot") {
         try {
@@ -316,6 +312,7 @@ export function TopbarSearch() {
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setSelectedIndex(0);
             if (!isOpen) setIsOpen(true);
           }}
           onFocus={() => {
@@ -343,10 +340,12 @@ export function TopbarSearch() {
               onMouseDown={(e) => {
                 e.preventDefault();
                 setQuery("");
+                setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
               onClick={() => {
                 setQuery("");
+                setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
               aria-label="Clear search"

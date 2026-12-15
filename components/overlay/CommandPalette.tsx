@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { GlassSurface } from "@/components/chrome/GlassSurface";
 import {
@@ -30,6 +30,55 @@ export interface CommandPaletteProps {
 
 type FilterCategory = "all" | "project" | "writeup" | "note" | "research" | "page";
 
+const RECENT_ITEMS_KEY = "r41n_recent_items";
+const RECENT_ITEMS_CHANGE_EVENT = "arcana:recent-items-change";
+const DEFAULT_RECENT_IDS = ["page-readme", "project-phishguard"];
+const DEFAULT_RECENT_SNAPSHOT = JSON.stringify(DEFAULT_RECENT_IDS);
+let fallbackRecentSnapshot = DEFAULT_RECENT_SNAPSHOT;
+
+function subscribeToRecentItems(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onChange);
+  window.addEventListener(RECENT_ITEMS_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(RECENT_ITEMS_CHANGE_EVENT, onChange);
+  };
+}
+
+function getRecentItemsSnapshot() {
+  if (typeof window === "undefined") return DEFAULT_RECENT_SNAPSHOT;
+  try {
+    fallbackRecentSnapshot = window.localStorage.getItem(RECENT_ITEMS_KEY) || DEFAULT_RECENT_SNAPSHOT;
+  } catch {
+    return fallbackRecentSnapshot;
+  }
+  return fallbackRecentSnapshot;
+}
+
+function parseRecentItemIds(snapshot: string): string[] {
+  try {
+    const parsed: unknown = JSON.parse(snapshot);
+    if (Array.isArray(parsed)) {
+      const ids = parsed.filter((id): id is string => typeof id === "string");
+      if (ids.length > 0) return ids;
+    }
+  } catch {
+    // Use the default recent suggestions for malformed stored data.
+  }
+  return DEFAULT_RECENT_IDS;
+}
+
+function saveRecentItemIds(ids: string[]) {
+  fallbackRecentSnapshot = JSON.stringify(ids);
+  try {
+    window.localStorage.setItem(RECENT_ITEMS_KEY, fallbackRecentSnapshot);
+  } catch {
+    // Keep the in-memory snapshot when storage is unavailable.
+  }
+  window.dispatchEvent(new Event(RECENT_ITEMS_CHANGE_EVENT));
+}
+
 const FILTER_TABS: { id: FilterCategory; label: string }[] = [
   { id: "all", label: "All" },
   { id: "project", label: "Projects" },
@@ -47,7 +96,12 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const [items, setItems] = useState<SearchItem[]>([]);
   const [rawSelectedIndex, setSelectedIndex] = useState(0);
   const [hasLoaded, setHasLoaded] = useState(false);
-  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const recentSnapshot = useSyncExternalStore(
+    subscribeToRecentItems,
+    getRecentItemsSnapshot,
+    () => DEFAULT_RECENT_SNAPSHOT
+  );
+  const recentIds = useMemo(() => parseRecentItemIds(recentSnapshot), [recentSnapshot]);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
 
@@ -76,39 +130,14 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     };
   }, [isOpen, hasLoaded]);
 
-  // Load recently viewed item IDs from localStorage
-  useEffect(() => {
-    if (!isOpen) return;
-    try {
-      const stored = localStorage.getItem("r41n_recent_items");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setRecentIds(parsed);
-          return;
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    setRecentIds(["page-readme", "project-phishguard"]);
-  }, [isOpen]);
-
   // Record visited page into recently viewed
   useEffect(() => {
     if (!pathname || items.length === 0) return;
     const current = items.find((i) => i.url === pathname);
     if (current) {
-      try {
-        const stored = localStorage.getItem("r41n_recent_items");
-        const existing: string[] = stored ? JSON.parse(stored) : [];
-        if (existing[0] !== current.id) {
-          const updated = [current.id, ...existing.filter((id) => id !== current.id)].slice(0, 10);
-          localStorage.setItem("r41n_recent_items", JSON.stringify(updated));
-          setRecentIds(updated);
-        }
-      } catch {
-        // Fallback
+      const existing = parseRecentItemIds(getRecentItemsSnapshot());
+      if (existing[0] !== current.id) {
+        saveRecentItemIds([current.id, ...existing.filter((id) => id !== current.id)].slice(0, 10));
       }
     }
   }, [pathname, items]);
@@ -223,13 +252,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         }
         return;
       }
-      try {
-        const updated = [item.id, ...recentIds.filter((id) => id !== item.id)].slice(0, 10);
-        localStorage.setItem("r41n_recent_items", JSON.stringify(updated));
-        setRecentIds(updated);
-      } catch {
-        // Fallback
-      }
+      const updated = [item.id, ...recentIds.filter((id) => id !== item.id)].slice(0, 10);
+      saveRecentItemIds(updated);
       handleClose();
       router.push(item.url);
     },

@@ -1,12 +1,46 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { MotionConfig } from "motion/react";
 import { SmoothScroll } from "@/components/animation/SmoothScroll";
 import { PageTransition } from "@/components/animation/PageTransition";
 
 export type ThemeMode = "dark" | "light" | "system";
 export type ResolvedTheme = "dark" | "light";
+
+const THEME_CHANGE_EVENT = "arcana:theme-change";
+
+function subscribeToThemeMode(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+function getThemeModeSnapshot(): ThemeMode {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const saved = window.localStorage.getItem("theme");
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "dark";
+  } catch {
+    return "system";
+  }
+}
+
+function subscribeToSystemColorScheme(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getPrefersLightSnapshot() {
+  return typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: light)").matches;
+}
 
 interface UIContextType {
   commandPaletteOpen: boolean;
@@ -39,8 +73,19 @@ export function useUI(): UIContextType {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
+  const theme = useSyncExternalStore(
+    subscribeToThemeMode,
+    getThemeModeSnapshot,
+    () => "dark" as const
+  );
+  const prefersLight = useSyncExternalStore(
+    subscribeToSystemColorScheme,
+    getPrefersLightSnapshot,
+    () => false
+  );
+  const resolvedTheme: ResolvedTheme = theme === "system"
+    ? prefersLight ? "light" : "dark"
+    : theme;
 
   const applyTheme = useCallback((mode: ThemeMode) => {
     if (typeof window === "undefined") return;
@@ -52,7 +97,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
           : "dark"
         : mode;
 
-    setResolvedTheme(resolved);
     const root = document.documentElement;
     root.classList.remove("dark", "light");
     root.classList.add(resolved);
@@ -61,33 +105,17 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("theme") as ThemeMode | null;
-      const initialTheme: ThemeMode =
-        saved === "light" || saved === "dark" || saved === "system" ? saved : "dark";
-      setThemeState(initialTheme);
-      applyTheme(initialTheme);
-    } catch {
-      applyTheme("system");
-    }
-  }, [applyTheme]);
-
-  useEffect(() => {
-    if (theme !== "system") return;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
-    const handleChange = () => applyTheme("system");
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [theme, applyTheme]);
+    applyTheme(theme);
+  }, [theme, resolvedTheme, applyTheme]);
 
   const setTheme = useCallback(
     (newTheme: ThemeMode) => {
-      setThemeState(newTheme);
       try {
         localStorage.setItem("theme", newTheme);
       } catch {
         // ignore
       }
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
       applyTheme(newTheme);
     },
     [applyTheme]

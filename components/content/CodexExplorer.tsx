@@ -1,21 +1,18 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArticleMeta } from "@/types";
 import { ARTICLE_CATEGORY_OPTIONS, ArticleKind } from "@/lib/taxonomy";
 import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
 import {
-  ArchiveViewMode,
-  readArchiveViewMode,
-  saveArchiveViewMode,
+  useArchiveViewMode,
   ViewModeSwitcher,
 } from "@/components/ui/ViewModeSwitcher";
 
 interface CodexExplorerProps {
   articles: ArticleMeta[];
-  onDomainChange?: (domain: string) => void;
 }
 
 const KIND_TABS: Array<{ key: "ALL" | ArticleKind; label: string }> = [
@@ -48,25 +45,14 @@ function getKindLabel(kind: ArticleKind): string {
   return "Research";
 }
 
-export function CodexExplorer({ articles, onDomainChange }: CodexExplorerProps) {
+export function CodexExplorer({ articles }: CodexExplorerProps) {
   const [selectedDomain, setSelectedDomain] = useState<string>("ALL");
   const [selectedKind, setSelectedKind] = useState<"ALL" | ArticleKind>("ALL");
   const [query, setQuery] = useState("");
-  const [viewMode, setViewMode] = useState<ArchiveViewMode>("grid");
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setViewMode(readArchiveViewMode()));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const handleViewModeChange = (mode: ArchiveViewMode) => {
-    setViewMode(mode);
-    saveArchiveViewMode(mode);
-  };
+  const [viewMode, setViewMode] = useArchiveViewMode();
 
   const handleDomainSelect = (domain: string) => {
     setSelectedDomain(domain);
-    onDomainChange?.(domain);
   };
 
   const kindScopedArticles = useMemo(
@@ -187,7 +173,7 @@ export function CodexExplorer({ articles, onDomainChange }: CodexExplorerProps) 
               )}
             </div>
 
-            <ViewModeSwitcher value={viewMode} onChange={handleViewModeChange} />
+            <ViewModeSwitcher value={viewMode} onChange={setViewMode} />
           </div>
         </div>
 

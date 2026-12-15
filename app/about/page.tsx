@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
+import { ScrambleTitle } from "@/components/animation/ScrambleTitle";
 import { getArticles } from "@/lib/articles";
 import { ArrowRight, BookOpen, Compass, FileCode2, FileText, FlaskConical, Shield } from "lucide-react";
 
@@ -28,7 +29,7 @@ export default async function AboutPage() {
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
-            About Arcana
+            <ScrambleTitle text="About Arcana" />
           </h1>
 
           <p className="font-serif italic text-lg sm:text-xl text-text-secondary leading-relaxed max-w-2xl">

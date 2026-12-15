@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { ArticleMeta } from "@/types";
 import {
-  ArchiveViewMode,
-  readArchiveViewMode,
-  saveArchiveViewMode,
+  useArchiveViewMode,
   ViewModeSwitcher,
 } from "@/components/ui/ViewModeSwitcher";
 
@@ -19,16 +17,7 @@ interface HtbWriteupListProps {
 const SPRING_CARD = { type: "spring" as const, stiffness: 360, damping: 30 };
 
 export function HtbWriteupList({ items }: HtbWriteupListProps) {
-  const [viewMode, setViewMode] = useState<ArchiveViewMode>("grid");
-
-  useEffect(() => {
-    setViewMode(readArchiveViewMode());
-  }, []);
-
-  const handleViewModeChange = (mode: ArchiveViewMode) => {
-    setViewMode(mode);
-    saveArchiveViewMode(mode);
-  };
+  const [viewMode, setViewMode] = useArchiveViewMode();
 
   return (
     <div className="space-y-4">
@@ -36,7 +25,7 @@ export function HtbWriteupList({ items }: HtbWriteupListProps) {
         <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary">
           <span className="text-accent">§</span> Published Machines
         </div>
-        <ViewModeSwitcher value={viewMode} onChange={handleViewModeChange} />
+        <ViewModeSwitcher value={viewMode} onChange={setViewMode} />
       </div>
 
       <AnimatePresence mode="wait">

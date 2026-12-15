@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArticleMeta } from "@/types";
 import { ARTICLE_CATEGORY_OPTIONS } from "@/lib/taxonomy";
 import { ArrowRight, Calendar, Clock, Search, X } from "lucide-react";
 import {
-  ArchiveViewMode,
-  readArchiveViewMode,
-  saveArchiveViewMode,
+  useArchiveViewMode,
   ViewModeSwitcher,
 } from "@/components/ui/ViewModeSwitcher";
 
@@ -34,16 +32,7 @@ export function ArchiveBrowser({
 }: ArchiveBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [query, setQuery] = useState("");
-  const [viewMode, setViewMode] = useState<ArchiveViewMode>("grid");
-
-  useEffect(() => {
-    setViewMode(readArchiveViewMode());
-  }, []);
-
-  const handleViewModeChange = (mode: ArchiveViewMode) => {
-    setViewMode(mode);
-    saveArchiveViewMode(mode);
-  };
+  const [viewMode, setViewMode] = useArchiveViewMode();
 
   const categories = useMemo(() => {
     const map = new Map<string, number>();
@@ -160,7 +149,7 @@ export function ArchiveBrowser({
                 </button>
               )}
             </div>
-            <ViewModeSwitcher value={viewMode} onChange={handleViewModeChange} />
+            <ViewModeSwitcher value={viewMode} onChange={setViewMode} />
           </div>
         </div>
 

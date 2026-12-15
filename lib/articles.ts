@@ -9,7 +9,7 @@ function calculateReadingTime(textOrBody: unknown): number {
   return Math.max(1, Math.ceil(words / 200));
 }
 
-function resolveHtbDifficulty(item: { category?: string; htbDifficulty?: string }): HTBDifficulty | undefined {
+function resolveHtbDifficulty(item: { category?: string; htbDifficulty?: string | null }): HTBDifficulty | undefined {
   if (item.htbDifficulty && item.htbDifficulty !== "none") {
     return item.htbDifficulty as HTBDifficulty;
   }
@@ -20,11 +20,93 @@ function resolveHtbDifficulty(item: { category?: string; htbDifficulty?: string 
   return undefined;
 }
 
+export type ArticleCollection = "writeups" | "notes" | "research";
+
+interface ArticleSource {
+  title: string;
+  description: string;
+  kind?: ArticleKind | null;
+  category: ArticleCategory;
+  tags?: readonly unknown[] | null;
+  date?: string | null;
+  published?: boolean;
+  coverImage?: string | null;
+  relatedSlugs?: readonly unknown[] | null;
+  htbDifficulty?: string | null;
+}
+
+function resolveArticleKind(
+  collection: ArticleCollection,
+  kind?: ArticleKind | null
+): ArticleKind {
+  return kind || (
+    collection === "research" ? "research" : collection === "notes" ? "note" : "writeup"
+  );
+}
+
+type HtbArticle = Pick<ArticleMeta, "category" | "tags" | "htbDifficulty">;
+
+export function isHtbWriteup(article: HtbArticle): boolean {
+  return Boolean(article.htbDifficulty) ||
+    article.category === "htb" ||
+    article.category.startsWith("htb-") ||
+    article.tags.some((tag) => tag.toLowerCase() === "htb");
+}
+
+export function matchesHtbOverviewTier(
+  article: HtbArticle,
+  difficulty: HTBDifficulty
+): boolean {
+  return article.category === `htb-${difficulty}` ||
+    article.tags.some((tag) => tag.toLowerCase() === difficulty);
+}
+
+export function matchesHtbDifficulty(
+  article: HtbArticle,
+  difficulty: HTBDifficulty
+): boolean {
+  return isHtbWriteup(article) && (
+    article.htbDifficulty === difficulty ||
+    article.category === `htb-${difficulty}` ||
+    article.tags.some((tag) =>
+      tag.toLowerCase() === difficulty ||
+      (difficulty === "low" && tag.toLowerCase() === "easy")
+    )
+  );
+}
+
+function createArticleMeta(
+  collection: ArticleCollection,
+  slug: string,
+  item: ArticleSource,
+  body: unknown,
+  kind = resolveArticleKind(collection, item.kind)
+): ArticleMeta {
+  return {
+    slug,
+    title: item.title,
+    description: item.description,
+    kind,
+    category: item.category,
+    tags: item.tags
+      ? item.tags.filter((tag): tag is string => typeof tag === "string")
+      : [],
+    date: item.date || "",
+    published: Boolean(item.published),
+    coverImage: item.coverImage || undefined,
+    relatedSlugs: item.relatedSlugs
+      ? item.relatedSlugs.filter((relatedSlug): relatedSlug is string => typeof relatedSlug === "string")
+      : [],
+    readingTime: calculateReadingTime(body),
+    htbDifficulty: resolveHtbDifficulty(item),
+  };
+}
+
 export async function getArticles(kind?: ArticleKind): Promise<ArticleMeta[]> {
   const results: ArticleMeta[] = [];
 
   // Determine collections to read based on kind
-  const collectionsToRead: Array<"writeups" | "notes" | "research"> = kind
+  const collectionsToRead: ArticleCollection[] = kind
     ? kind === "writeup"
       ? ["writeups"]
       : kind === "note"
@@ -39,38 +121,14 @@ export async function getArticles(kind?: ArticleKind): Promise<ArticleMeta[]> {
         const item = await reader.collections[coll].read(slug);
         if (!item) continue;
 
-        const resolvedKind = (item.kind as ArticleKind) || (
-          coll === "research" ? "research" : coll === "notes" ? "note" : "writeup"
-        );
+        const resolvedKind = resolveArticleKind(coll, item.kind);
 
         if (kind && resolvedKind !== kind) {
           continue;
         }
 
         const body = await item.body();
-
-        const tags = item.tags
-          ? item.tags.filter((t): t is string => typeof t === "string")
-          : [];
-
-        const relatedSlugs = item.relatedSlugs
-          ? item.relatedSlugs.filter((s): s is string => typeof s === "string")
-          : [];
-
-        results.push({
-          slug,
-          title: item.title,
-          description: item.description,
-          kind: resolvedKind,
-          category: item.category as ArticleCategory,
-          tags,
-          date: item.date || "",
-          published: Boolean(item.published),
-          coverImage: item.coverImage || undefined,
-          relatedSlugs,
-          readingTime: calculateReadingTime(body),
-          htbDifficulty: resolveHtbDifficulty(item as { category?: string; htbDifficulty?: string }),
-        });
+        results.push(createArticleMeta(coll, slug, item, body, resolvedKind));
       }
     } catch {
       // Return accumulated or empty array if directory not yet populated
@@ -84,7 +142,7 @@ export async function getArticles(kind?: ArticleKind): Promise<ArticleMeta[]> {
 }
 
 export async function getArticleBySlug(
-  collection: "writeups" | "notes" | "research",
+  collection: ArticleCollection,
   slug: string
 ) {
   try {
@@ -92,34 +150,7 @@ export async function getArticleBySlug(
     if (!item) return null;
 
     const body = await item.body();
-
-    const resolvedKind = (item.kind as ArticleKind) || (
-      collection === "research" ? "research" : collection === "notes" ? "note" : "writeup"
-    );
-
-    const tags = item.tags
-      ? item.tags.filter((t): t is string => typeof t === "string")
-      : [];
-
-    const relatedSlugs = item.relatedSlugs
-      ? item.relatedSlugs.filter((s): s is string => typeof s === "string")
-      : [];
-
-    const meta: ArticleMeta = {
-      slug,
-      title: item.title,
-      description: item.description,
-      kind: resolvedKind,
-      category: item.category as ArticleCategory,
-      tags,
-      date: item.date || "",
-      published: Boolean(item.published),
-      coverImage: item.coverImage || undefined,
-      relatedSlugs,
-      readingTime: calculateReadingTime(body),
-      htbDifficulty: resolveHtbDifficulty(item as { category?: string; htbDifficulty?: string }),
-    };
-
+    const meta = createArticleMeta(collection, slug, item, body);
     return {
       meta,
       body,
@@ -129,9 +160,3 @@ export async function getArticleBySlug(
   }
 }
 
-export async function getArticlesByCategory(
-  category: ArticleCategory
-): Promise<ArticleMeta[]> {
-  const all = await getArticles();
-  return all.filter((a) => a.category === category);
-}

@@ -101,6 +101,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
       clearTimers();
       pendingHrefRef.current = `${nextPath}${url.search}${url.hash}`;
+      document.documentElement.dataset.arcanaTransition = "true";
       setPhase("closing");
     };
 
@@ -118,12 +119,14 @@ export function PageTransition({ children }: PageTransitionProps) {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       pendingHrefRef.current = null;
+      delete document.documentElement.dataset.arcanaTransition;
       setPhase("idle");
       return;
     }
 
     clearTimers();
     pendingHrefRef.current = null;
+    document.documentElement.dataset.arcanaTransition = "true";
     window.dispatchEvent(new CustomEvent("arcana:scroll-top"));
     const raf = requestAnimationFrame(() => setPhase("opening"));
     return () => cancelAnimationFrame(raf);
@@ -150,7 +153,9 @@ export function PageTransition({ children }: PageTransitionProps) {
         }, 650);
       }, HOLD_MS);
     } else if (phase === "opening") {
+      delete document.documentElement.dataset.arcanaTransition;
       setPhase("idle");
+      window.dispatchEvent(new CustomEvent("arcana:page-visible"));
     }
   };
 
@@ -162,6 +167,7 @@ export function PageTransition({ children }: PageTransitionProps) {
       {showCurtains && (
         <div
           aria-hidden="true"
+          data-page-transition-overlay
           className="fixed inset-0 z-50 pointer-events-none flex overflow-hidden"
         >
           <motion.div

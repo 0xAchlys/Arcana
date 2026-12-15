@@ -534,16 +534,88 @@ pre {
   pointer-events: none;
 }
 
+@keyframes cardRailGlitch {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scaleX(1) translateX(0);
+  }
+  18% {
+    opacity: 0.35;
+    transform: scaleX(0.94) translateX(-3px);
+  }
+  36% {
+    opacity: 0.95;
+    transform: scaleX(0.98) translateX(2px);
+  }
+  54% {
+    opacity: 0.55;
+    transform: scaleX(0.96) translateX(-1px);
+  }
+}
+
 .arcana-card-hover:hover {
   transform: translateY(-2px);
 }
 
-.arcana-card-hover:hover::before {
+.arcana-card-hover:hover::before,
+.arcana-card-hover:focus-visible::before {
   transform: scaleX(1);
+  animation: cardRailGlitch 360ms steps(1, end);
 }
 
 .arcana-card-hover:active {
   transform: translateY(0) scale(0.992);
+}
+
+.scramble-title__visual {
+  opacity: 0;
+  transition: opacity 100ms linear;
+  white-space: pre-wrap;
+}
+
+.scramble-title__visual--visible {
+  opacity: 1;
+}
+
+.scramble-title__cell {
+  position: relative;
+  display: inline-block;
+}
+
+.scramble-title__base--hidden {
+  visibility: hidden;
+}
+
+.scramble-title__glyph {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--accent);
+  text-shadow: 1px 0 var(--accent-hover);
+  animation: scrambleTitleFlicker 120ms steps(2, end) infinite;
+}
+
+@keyframes scrambleTitleFlicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateX(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scramble-title__visual {
+    opacity: 1;
+  }
+
+  .scramble-title__glyph {
+    animation: none;
+  }
 }
 
 .no-scrollbar {

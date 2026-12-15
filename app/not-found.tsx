@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
+import { ScrambleTitle } from "@/components/animation/ScrambleTitle";
 import { NotFoundSearchButton } from "@/components/chrome/NotFoundSearchButton";
 import { ArrowLeft } from "lucide-react";
 
@@ -15,7 +16,7 @@ export default function NotFound() {
           </div>
 
           <h1 className="font-serif text-7xl sm:text-8xl font-semibold tracking-tight text-text-primary leading-none">
-            404
+            <ScrambleTitle text="404" />
           </h1>
 
           <p className="font-serif italic text-xl sm:text-2xl text-accent">

@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArticleMeta } from "@/types";
 import { CodexExplorer } from "@/components/content/CodexExplorer";
 import { ArcanaLogo } from "@/components/chrome/ArcanaLogo";
+import { ScrambleTitle } from "@/components/animation/ScrambleTitle";
 
 interface CodexWorkspaceProps {
   articles: ArticleMeta[];
@@ -17,7 +18,6 @@ export function CodexWorkspace({
   uniqueDomains,
   uniqueTags,
 }: CodexWorkspaceProps) {
-  const [, setActiveDomain] = useState<string>("ALL");
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const [titleDeparted, setTitleDeparted] = useState(false);
 
@@ -52,8 +52,10 @@ export function CodexWorkspace({
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             className="inline-flex items-center gap-3 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-none"
           >
-            <ArcanaLogo size={32} className="w-7 h-7 sm:w-8 sm:h-8" />
-            <span>Arcana</span>
+            <span aria-hidden="true">
+              <ArcanaLogo size={32} className="w-7 h-7 sm:w-8 sm:h-8" />
+            </span>
+            <ScrambleTitle text="Arcana" />
           </motion.h1>
           <p className="font-sans text-xs sm:text-sm text-text-secondary">
             My personal field archive of security notes, lab walkthroughs, and things I break and document along the way.
@@ -70,7 +72,7 @@ export function CodexWorkspace({
       </header>
 
       {/* INTERACTIVE ARCHIVE */}
-      <CodexExplorer articles={articles} onDomainChange={setActiveDomain} />
+      <CodexExplorer articles={articles} />
     </div>
   );
 }

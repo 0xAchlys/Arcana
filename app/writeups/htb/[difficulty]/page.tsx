@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
-import { getArticles } from "@/lib/articles";
+import { ScrambleTitle } from "@/components/animation/ScrambleTitle";
+import { getArticles, matchesHtbDifficulty } from "@/lib/articles";
 import { StayTuned } from "@/components/content/StayTuned";
 import { ArrowLeft } from "lucide-react";
 import { HtbWriteupList } from "@/components/content/HtbWriteupList";
@@ -68,27 +69,12 @@ export default async function HTBDifficultyPage({ params }: DifficultyPageProps)
     notFound();
   }
 
-  const tier = TIER_META[difficulty as Difficulty];
+  const resolvedDifficulty = difficulty as Difficulty;
+  const tier = TIER_META[resolvedDifficulty];
   const allWriteups = await getArticles("writeup");
-  const matchingWriteups = allWriteups.filter((w) => {
-    const isHtb =
-      Boolean(w.htbDifficulty) ||
-      w.category === "htb" ||
-      w.category?.startsWith("htb-") ||
-      w.tags?.some((t) => t.toLowerCase() === "htb");
-
-    if (!isHtb) return false;
-
-    return (
-      w.htbDifficulty === difficulty ||
-      w.category === `htb-${difficulty}` ||
-      w.tags?.some(
-        (t) =>
-          t.toLowerCase() === difficulty ||
-          (difficulty === "low" && t.toLowerCase() === "easy")
-      )
-    );
-  });
+  const matchingWriteups = allWriteups.filter((writeup) =>
+    matchesHtbDifficulty(writeup, resolvedDifficulty)
+  );
 
   return (
     <KnowledgeBaseLayout>
@@ -116,7 +102,7 @@ export default async function HTBDifficultyPage({ params }: DifficultyPageProps)
 
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
             <span className="text-accent italic mr-2">{tier.numeral}.</span>
-            {tier.title}
+            <ScrambleTitle text={tier.title} />
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">

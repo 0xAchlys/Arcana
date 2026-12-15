@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { KnowledgeBaseLayout } from "@/components/layout/KnowledgeBaseLayout";
-import { getArticles } from "@/lib/articles";
+import { ScrambleTitle } from "@/components/animation/ScrambleTitle";
+import { getArticles, isHtbWriteup, matchesHtbOverviewTier } from "@/lib/articles";
 import { StayTuned } from "@/components/content/StayTuned";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { HtbWriteupList } from "@/components/content/HtbWriteupList";
@@ -58,13 +59,7 @@ const HTB_TIERS: DifficultyTier[] = [
 
 export default async function HTBOverviewPage() {
   const allWriteups = await getArticles("writeup");
-  const htbWriteups = allWriteups.filter(
-    (w) =>
-      Boolean(w.htbDifficulty) ||
-      w.category === "htb" ||
-      w.category?.startsWith("htb-") ||
-      w.tags?.some((t) => t.toLowerCase() === "htb")
-  );
+  const htbWriteups = allWriteups.filter(isHtbWriteup);
 
   return (
     <KnowledgeBaseLayout>
@@ -85,7 +80,7 @@ export default async function HTBOverviewPage() {
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
-            Hack The Box
+            <ScrambleTitle text="Hack The Box" />
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl">
@@ -102,9 +97,7 @@ export default async function HTBOverviewPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {HTB_TIERS.map((tier, idx) => {
               const count = htbWriteups.filter(
-                (w) =>
-                  w.category === `htb-${tier.id}` ||
-                  w.tags?.some((t) => t.toLowerCase() === tier.id)
+                (writeup) => matchesHtbOverviewTier(writeup, tier.id)
               ).length;
 
               return (
